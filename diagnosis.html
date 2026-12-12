@@ -363,7 +363,7 @@ function render(){
       <div class="header">
         <h1>🌿 생애설계 진단검사</h1>
         <div style="display:flex;gap:8px;">
-          <button class="btn-gold" onclick="setState({screen:'admin_login'})" style="padding:6px 14px;font-size:13px;min-height:36px;">🔐 관리자</button>
+          <button class="btn-gold" onclick="setState({screen:'admin_login'})" ${location.hash==='#admin'?'':'hidden'} style="padding:6px 14px;font-size:13px;min-height:36px;">🔐 관리자</button>
         </div>
       </div>
       <div class="inner">

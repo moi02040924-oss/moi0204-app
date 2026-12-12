@@ -78,9 +78,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#ffffff;border-bo
 .services{background:var(--light-gray);}
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
 @media(max-width:900px){.services-grid{grid-template-columns:1fr;}}
-.service-card{background:white;border-radius:20px;padding:32px;transition:all .25s;border:2px solid transparent;cursor:pointer;}
+.service-card{display:block;text-decoration:none;color:inherit;background:white;border-radius:20px;padding:32px;transition:all .25s;border:2px solid transparent;cursor:pointer;}
 .service-card:hover{border-color:var(--forest);transform:translateY(-4px);box-shadow:0 16px 40px rgba(45,90,61,.12);}
 .service-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px;}
+.service-more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--forest);}
 .service-card h3{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--charcoal);}
 .service-card .en{font-size:11px;letter-spacing:2px;color:var(--sage);margin-bottom:14px;text-transform:uppercase;}
 .service-card p{font-size:14px;color:#666;line-height:1.8;margin-bottom:16px;}
@@ -216,7 +217,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <div style="position:relative;padding:20px;">
           <div class="hero-card-main">
             <h3>🧭 나의 삶의 나침반</h3>
-            <div class="score">83<span style="font-size:24px;"> / 150</span></div>
+            <div class="score">115<span style="font-size:24px;"> / 150</span></div>
             <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="min-width:70px;opacity:.8;">💪 신체건강</span><div style="flex:1;background:rgba(255,255,255,.2);border-radius:4px;height:6px;"><div style="width:84%;background:#C9A84C;height:100%;border-radius:4px;"></div></div><span style="color:#C9A84C;font-weight:700;">21</span></div>
               <div style="display:flex;align-items:center;gap:8px;font-size:12px;"><span style="min-width:70px;opacity:.8;">🧠 마음·정서</span><div style="flex:1;background:rgba(255,255,255,.2);border-radius:4px;height:6px;"><div style="width:72%;background:#C9A84C;height:100%;border-radius:4px;"></div></div><span style="color:#C9A84C;font-weight:700;">18</span></div>
@@ -241,7 +242,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
     <h2 class="section-title fade-up">커리어포레스트의<br/>3가지 성장 솔루션</h2>
     <p class="section-sub fade-up">이론이 아닌 현장에서 검증된 전문성으로, 당신의 상황에 맞는 맞춤형 솔루션을 제공합니다.</p>
     <div class="services-grid">
-      <div class="service-card fade-up">
+      <a href="ai-education.html" class="service-card fade-up">
         <div class="service-icon" style="background:#E8F4EF;">🤖</div>
         <div class="en">AI Education</div>
         <h3>AI 실무 교육</h3>
@@ -252,8 +253,9 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
           <span class="tag">AI 업무자동화</span>
           <span class="tag">소상공인 맞춤 AI</span>
         </div>
-      </div>
-      <div class="service-card fade-up" style="transition-delay:.1s;">
+        <span class="service-more">자세히 보기 · 상담 신청 →</span>
+      </a>
+      <a href="policy-consulting.html" class="service-card fade-up" style="transition-delay:.1s;">
         <div class="service-icon" style="background:#FEF3E8;">📋</div>
         <div class="en">Policy Lab</div>
         <h3>소상공인 정책 컨설팅</h3>
@@ -263,8 +265,9 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
           <span class="tag" style="background:#FEF3E8;color:#C4704F;">희망리턴패키지</span>
           <span class="tag" style="background:#FEF3E8;color:#C4704F;">재창업지원</span>
         </div>
-      </div>
-      <div class="service-card fade-up" style="transition-delay:.2s;">
+        <span class="service-more">자세히 보기 · 상담 신청 →</span>
+      </a>
+      <a href="career-design.html" class="service-card fade-up" style="transition-delay:.2s;">
         <div class="service-icon" style="background:#F0EBF8;">🌱</div>
         <div class="en">Future Career</div>
         <h3>커리어·생애설계</h3>
@@ -274,7 +277,8 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
           <span class="tag" style="background:#F0EBF8;color:#5C3D8F;">재취업전략</span>
           <span class="tag" style="background:#F0EBF8;color:#5C3D8F;">1:1코칭</span>
         </div>
-      </div>
+        <span class="service-more">자세히 보기 · 상담 신청 →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -655,6 +659,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <a href="daily-policy.html">오늘의 정책</a>
         <a href="#expert">소개</a>
         <a href="diagnosis-hub.html">무료진단</a>
+        <a href="privacy.html"><strong>개인정보 처리방침</strong></a>
       </div>
     </div>
   </div>
