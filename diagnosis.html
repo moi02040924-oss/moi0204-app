@@ -64,7 +64,6 @@ input,select,textarea{font-size:16px!important;font-family:inherit;}
 const NAVY="#1B3A6B",GOLD="#C9A84C",CREAM="#F5F0E8";
 const BASE=84;
 const KR={all:83.7,male:80.8,female:86.6,year:2024};
-const PW="admin1234";
 
 const LQ=[
   ["성별을 선택하세요.",[["남성",-3],["여성",3]]],
@@ -363,7 +362,7 @@ function render(){
       <div class="header">
         <h1>🌿 생애설계 진단검사</h1>
         <div style="display:flex;gap:8px;">
-          <button class="btn-gold" onclick="setState({screen:'admin_login'})" style="padding:6px 14px;font-size:13px;min-height:36px;">🔐 관리자</button>
+          
         </div>
       </div>
       <div class="inner">
@@ -817,7 +816,6 @@ function render(){
           • 참여자 데이터는 브라우저 localStorage에 저장됩니다.<br/>
           • 공용 기기 1대에서 진행 시 이 화면에서 모든 데이터 확인 가능합니다.<br/>
           • CSV 다운로드 → Google Sheets로 누적 관리를 권장합니다.<br/>
-          • 관리자 비밀번호: HTML 파일의 <code>const PW="admin1234"</code> 수정
         </div>
       </div>
     </div>`;
@@ -917,8 +915,7 @@ function finish(){
 }
 function adminLogin(){
   const pw=document.getElementById("pwInput")?.value||state.pwIn;
-  if(pw===PW){setState({screen:"admin",pwIn:"",pwErr:false});}
-  else setState({pwErr:true,pwIn:pw});
+  setState({pwErr:true,pwIn:""});
 }
 function exportCSV(){
   const h=["이름","검사일","기대수명",...DD.map(d=>d.name)];
