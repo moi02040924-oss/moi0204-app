@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서명·도장 만들기 | 커리어포레스트</title>
+<meta name="description" content="영문·한글 이름으로 여러 필기체 서명과 한글·한자 도장을 만들어 배경이 투명한 PNG로 저장해요. 입력한 이름은 저장하거나 보내지 않아요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Allura&family=Alex+Brush&family=Sacramento&family=Parisienne&family=Pinyon+Script&family=Mr+Dafoe&family=Herr+Von+Muellerhoff&family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Gaegu:wght@700&family=Hi+Melody&family=Noto+Serif+KR:wght@900&family=Noto+Serif+TC:wght@900&family=Nanum+Myeongjo:wght@800&family=Song+Myung&display=swap">
+<style>
+:root{--forest:#2D5A3D;--forest2:#2F6B45;--gold:#C9A84C;--goldink:#7A5A12;--cream:#F5F0E8;--cream2:#EDE7DA;--line:#E2D8C3;--ink:#2C2C2C;--sub:#55554F;--white:#fff;--danger:#9E2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--forest)}
+.lead{margin:0 0 14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--forest2);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--forest)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.privacy{background:#fff;border-left:5px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tabs button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.opts>div{flex:1;min-width:130px}
+select{appearance:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.sig{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sig .pv{background:repeating-conic-gradient(#F1EEE7 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:10px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sig canvas{max-width:100%;max-height:120px}
+.sig .fn{font-size:13px;color:var(--sub)}
+.sig .row .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+fieldset.seg{border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap}
+fieldset.seg legend{font-weight:700;margin-bottom:4px}
+fieldset.seg label,label.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;margin:0}
+fieldset.seg input,label.chk input{width:22px;height:22px;min-height:0}
+.stampbox{background:repeating-conic-gradient(#F1EEE7 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:12px;padding:12px;display:flex;justify-content:center;margin:10px 0}
+#stcv{width:min(300px,70vw);height:auto;aspect-ratio:1}
+.padbox{border:2px dashed var(--line);border-radius:12px;background:repeating-conic-gradient(#F7F4EE 0 25%,#fff 0 50%) 0 0/16px 16px;margin:10px 0;touch-action:none}
+#pad{display:block;width:100%;height:220px;cursor:crosshair}
+.msg{font-weight:700;color:var(--forest);min-height:1.4em;margin:12px 0 0}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="../index.html#tools">← 도구 모음으로</a></nav>
+<main class="wrap">
+
+<h1>서명·도장 만들기</h1>
+<p class="lead">이름을 넣으면 여러 필기체 서명과 한글·한자 도장을 만들어요. 배경이 투명한 PNG라 한글(HWP)·워드 문서에 자연스럽게 넣을 수 있어요.</p>
+<div class="privacy">입력한 이름은 이 화면 안에서만 그림으로 바뀌고, 저장하거나 서버로 보내지 않아요. 글꼴 파일만 구글 폰트에서 받아 와요.<br><b>이 서명·도장 이미지는 인감이나 법적 효력이 있는 서명·도장을 대신하지 않아요.</b></div>
+
+<div class="tabs" role="tablist" aria-label="만들 것 고르기">
+  <button role="tab" id="tb-en" aria-selected="true" aria-controls="p-en">영문 서명</button>
+  <button role="tab" id="tb-ko" aria-selected="false" aria-controls="p-ko">한글 서명</button>
+  <button role="tab" id="tb-st" aria-selected="false" aria-controls="p-st">도장</button>
+  <button role="tab" id="tb-dr" aria-selected="false" aria-controls="p-dr">손으로 그리기</button>
+</div>
+
+<section class="card" id="p-en" role="tabpanel" aria-labelledby="tb-en">
+  <label for="en">영문 이름</label><input id="en" maxlength="30" autocomplete="off" placeholder="예: Gildong Hong" lang="en">
+  <div class="row opts"><div><label for="enc">색</label><select id="enc"></select></div><div><label for="ens">크기</label><select id="ens"><option value="72">보통</option><option value="96" selected>크게</option><option value="128">아주 크게</option></select></div></div>
+  <p class="note">마음에 드는 서명의 「PNG 저장」을 누르세요.</p>
+  <div class="grid" id="g-en" aria-live="polite"></div>
+</section>
+
+<section class="card" id="p-ko" role="tabpanel" aria-labelledby="tb-ko" hidden>
+  <label for="ko">한글 이름</label><input id="ko" maxlength="10" autocomplete="off" placeholder="예: 홍길동">
+  <div class="row opts"><div><label for="koc">색</label><select id="koc"></select></div><div><label for="kos">크기</label><select id="kos"><option value="72">보통</option><option value="96" selected>크게</option><option value="128">아주 크게</option></select></div></div>
+  <div class="grid" id="g-ko" aria-live="polite"></div>
+</section>
+
+<section class="card" id="p-st" role="tabpanel" aria-labelledby="tb-st" hidden>
+  <fieldset class="seg"><legend>글자</legend>
+    <label><input type="radio" name="sm" value="ko" checked> 한글 도장</label>
+    <label><input type="radio" name="sm" value="hj"> 한자 도장</label></fieldset>
+  <label for="stn" id="stl">도장에 넣을 이름 (최대 4자)</label>
+  <input id="stn" maxlength="8" autocomplete="off" placeholder="예: 홍길동">
+  <p class="note" id="hjnote" hidden>한자는 <b>직접 입력</b>해 주세요. 같은 음이라도 사람마다 쓰는 한자가 달라서 자동으로 바꾸지 않아요. 키보드에서 한글을 쓴 뒤 <b>한자 키</b>(휴대폰은 한자 변환 메뉴)로 바꿔 넣으면 돼요.</p>
+  <p class="err" id="sterr" role="alert"></p>
+  <div class="row opts">
+    <div><label for="sts">모양</label><select id="sts"><option value="circle">원형</option><option value="square">사각형</option></select></div>
+    <div><label for="stf">글꼴</label><select id="stf"></select></div>
+    <div><label for="stc">색</label><select id="stc"></select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="sti"> 이름 뒤에 <span id="stisuf">'인'</span> 붙이기 (3자 이름을 4칸으로)</label>
+  <label class="chk"><input type="checkbox" id="str" checked> 인주를 찍은 듯한 자연스러운 느낌</label>
+  <div class="stampbox"><canvas id="stcv" width="900" height="900" aria-label="도장 미리보기" role="img"></canvas></div>
+  <div class="row"><button class="btn" id="stsave">PNG 저장</button><button class="btn line" id="stcopy">이미지 복사</button><button class="btn line" id="stseed">다른 인주 느낌</button></div>
+</section>
+
+<section class="card" id="p-dr" role="tabpanel" aria-labelledby="tb-dr" hidden>
+  <span class="badge">선택 기능</span>
+  <p class="note">손가락이나 마우스로 칸 안에 직접 서명하세요. 빈 부분은 자동으로 잘라 내고 배경은 투명하게 저장해요.</p>
+  <div class="row opts"><div><label for="drc">색</label><select id="drc"></select></div><div><label for="drw">굵기</label><select id="drw"><option value="3">가늘게</option><option value="5" selected>보통</option><option value="8">굵게</option></select></div></div>
+  <div class="padbox"><canvas id="pad" aria-label="서명 그리는 칸" role="img"></canvas></div>
+  <div class="row"><button class="btn" id="drsave">PNG 저장</button><button class="btn line" id="drcopy">이미지 복사</button><button class="btn warn" id="drclr">지우기</button></div>
+</section>
+
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<div class="card" id="outbox" hidden><p class="note" style="margin:0 0 8px">저장이 안 되면 아래 그림을 길게 누르거나(휴대폰) 오른쪽 클릭해(PC) 「이미지 저장」을 고르세요.</p><img id="outimg" alt="저장할 서명 또는 도장 그림" style="max-width:100%;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px"></div>
+
+<details class="card"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">한글(HWP) 문서에 넣는 방법</summary>
+<ol class="note" style="padding-left:20px;margin:8px 0 0"><li>여기서 「PNG 저장」으로 그림 파일을 받아요.</li><li>한글에서 <b>입력 → 그림</b>을 눌러 받은 PNG를 골라요.</li><li>그림을 고른 뒤 배치를 <b>'글 앞으로'</b>로 바꾸면 이름 옆이나 위에 겹쳐 놓을 수 있어요.</li><li>복사·붙여넣기는 프로그램에 따라 투명 배경이 흰색으로 바뀔 수 있어서, 파일로 넣는 방법이 가장 확실해요.</li></ol></details>
+
+<details class="card"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">글꼴 출처와 사용 허락</summary>
+<p class="note">모두 구글 폰트(Google Fonts)에서 받아 쓰는 무료 글꼴이고, 상업적으로도 쓸 수 있는 <b>SIL Open Font License 1.1</b> 글꼴이에요.</p>
+<ul class="note" id="lic" style="padding-left:20px;margin:0"></ul></details>
+
+</main>
+<script>
+
+const $=id=>document.getElementById(id);
+const EN=[["Great Vibes",400],["Dancing Script",700],["Allura",400],["Alex Brush",400],["Sacramento",400],["Parisienne",400],["Pinyon Script",400],["Mr Dafoe",400],["Herr Von Muellerhoff",400]];
+const KO=[["Nanum Pen Script",400,"나눔손글씨 펜"],["Nanum Brush Script",400,"나눔손글씨 붓"],["Gaegu",700,"개구"],["Hi Melody",400,"하이멜로디"]];
+const ST_KO=[["Noto Serif KR",900,"본명조(노토 세리프) 굵게"],["Nanum Myeongjo",800,"나눔명조 굵게"],["Song Myung",400,"송명"]];
+const ST_HJ=[["Noto Serif KR",900,"본명조(노토 세리프) 굵게"],["Noto Serif TC",900,"노토 세리프 번체 굵게"]];
+const INK=[["#111111","검정"],["#1B2A6B","남색"],["#1739A6","파랑"]];
+const RED=[["#C8102E","인주 빨강"],["#B22222","진한 빨강"],["#E03A1E","주홍"]];
+function fillSel(id,arr,lab){const s=$(id);s.innerHTML='';arr.forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o);});}
+fillSel('enc',INK);fillSel('koc',INK);fillSel('drc',INK);fillSel('stc',RED);
+function setStFonts(){const arr=mode()==='hj'?ST_HJ:ST_KO;const s=$('stf');s.innerHTML='';arr.forEach(([f,w,n],i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;s.appendChild(o);});}
+const lic=[...EN.map(x=>x[0]),...KO.map(x=>x[0]+' ('+x[2]+')'),...ST_KO.map(x=>x[0]),"Noto Serif TC"];
+[...new Set(lic)].forEach(n=>{const li=document.createElement('li');li.textContent=n+' — SIL Open Font License 1.1, Google Fonts';$('lic').appendChild(li);});
+function say(t){$('msg').textContent=t;}
+// 탭
+const TABS=[['tb-en','p-en'],['tb-ko','p-ko'],['tb-st','p-st'],['tb-dr','p-dr']];
+TABS.forEach(([t,p])=>{$(t).onclick=()=>{TABS.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=(p2!==p);});$('outbox').hidden=true;say('');if(p==='p-dr')sizePad();if(p==='p-st')drawStamp();};});
+// 글꼴 불러오기
+async function ready(fam,w,text){try{await document.fonts.load(w+' 64px "'+fam+'"',text||'Aa가');}catch(e){}}
+// 글자를 투명 배경 캔버스로 (고해상도)
+const SC=3;
+function textCanvas(text,fam,w,px,color){
+  const c=document.createElement('canvas');const x=c.getContext('2d');const f=w+' '+(px*SC)+'px "'+fam+'"';x.font=f;
+  const m=x.measureText(text);const pad=px*SC*0.25;
+  const L=Math.ceil(m.actualBoundingBoxLeft||0),R=Math.ceil(m.actualBoundingBoxRight||m.width),A=Math.ceil(m.actualBoundingBoxAscent||px*SC),D=Math.ceil(m.actualBoundingBoxDescent||px*SC*0.3);
+  c.width=Math.max(1,L+R+pad*2);c.height=Math.max(1,A+D+pad*2);
+  const y=c.getContext('2d');y.font=f;y.fillStyle=color;y.textBaseline='alphabetic';y.fillText(text,pad+L,pad+A);
+  return c;
+}
+function toBlob(c){return new Promise(r=>c.toBlob(r,'image/png'));}
+async function save(c,name){
+  const url=c.toDataURL('image/png');$('outimg').src=url;$('outbox').hidden=false;
+  try{const b=await toBlob(c);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}catch(e){}
+  say('PNG 내려받기를 시작했어요. 파일이 안 보이면 아래 그림을 직접 저장하세요.');
+}
+async function copy(c){
+  try{const b=await toBlob(c);await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);say('이미지를 복사했어요. 문서에 붙여넣어 보세요.');}
+  catch(e){say('이 브라우저에서는 이미지 복사가 안 돼요. 「PNG 저장」을 써 주세요.');}
+}
+function card(c,label,fname){
+  const d=document.createElement('div');d.className='sig';const pv=document.createElement('div');pv.className='pv';
+  c.style.width=Math.round(c.width/SC)+'px';pv.appendChild(c);const n=document.createElement('div');n.className='fn';n.textContent=label;
+  const r=document.createElement('div');r.className='row';const b1=document.createElement('button');b1.className='btn';b1.textContent='PNG 저장';b1.onclick=()=>save(c,fname);
+  const b2=document.createElement('button');b2.className='btn line';b2.textContent='복사';b2.onclick=()=>copy(c);r.append(b1,b2);d.append(pv,n,r);return d;
+}
+let tmr={};
+function deb(k,f){clearTimeout(tmr[k]);tmr[k]=setTimeout(f,200);}
+async function renderEN(){
+  const t=$('en').value.trim(),g=$('g-en');g.innerHTML='';
+  if(!t){const p=document.createElement('p');p.className='note';p.textContent='영문 이름을 넣으면 여기에 서명이 나와요.';g.appendChild(p);return;}
+  if(/[ㄱ-ㅎ가-힣]/.test(t)){const p=document.createElement('p');p.className='err';p.textContent='영문 서명 칸에는 영문으로 적어 주세요. 한글 이름은 「한글 서명」에서 만들 수 있어요.';g.appendChild(p);return;}
+  await Promise.all(EN.map(([f,w])=>ready(f,w,t)));
+  EN.forEach(([f,w])=>g.appendChild(card(textCanvas(t,f,w,+$('ens').value,$('enc').value),f,'서명_영문.png')));
+}
+async function renderKO(){
+  const t=$('ko').value.trim(),g=$('g-ko');g.innerHTML='';
+  if(!t){const p=document.createElement('p');p.className='note';p.textContent='한글 이름을 넣으면 여기에 서명이 나와요.';g.appendChild(p);return;}
+  await Promise.all(KO.map(([f,w])=>ready(f,w,t)));
+  KO.forEach(([f,w,n])=>g.appendChild(card(textCanvas(t,f,w,+$('kos').value,$('koc').value),n,'서명_한글.png')));
+}
+['en','enc','ens'].forEach(id=>$(id).addEventListener(id==='en'?'input':'change',()=>deb('en',renderEN)));
+['ko','koc','kos'].forEach(id=>$(id).addEventListener(id==='ko'?'input':'change',()=>deb('ko',renderKO)));
+// ── 도장 ──
+function mode(){return document.querySelector('input[name=sm]:checked').value;}
+let seed=7;
+function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
+function stampChars(){
+  let t=$('stn').value.normalize('NFC').replace(/\s+/g,'');const hj=mode()==='hj';
+  if(!t) return {err:'',chars:[]};
+  if(hj&&/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(t)) return {err:'한글이 섞여 있어요. 한자 키로 한 글자씩 직접 바꿔 넣어 주세요.',chars:[]};
+  if(!hj&&/[\u4E00-\u9FFF\uF900-\uFAFF]/.test(t)) return {err:'한자는 「한자 도장」을 골라 주세요.',chars:[]};
+  let ch=[...t];if($('sti').checked&&ch.length<4) ch.push(hj?'印':'인');
+  if(ch.length>4) return {err:'도장에는 4자까지 넣을 수 있어요.',chars:[]};
+  return {err:'',chars:ch};
+}
+function cells(n,x,y,s){ // 오른쪽 위부터 세로로 읽는 전통 배치
+  const h=s/2;
+  if(n===1) return [[x,y,s,s]];
+  if(n===2) return [[x,y,s,h],[x,y+h,s,h]];
+  if(n===3) return [[x+h,y,h,h],[x+h,y+h,h,h],[x,y,h,s]];
+  return [[x+h,y,h,h],[x+h,y+h,h,h],[x,y,h,h],[x,y+h,h,h]];
+}
+function drawChar(ctx,ch,font,cell){
+  const [x,y,w,h]=cell;const g=w*0.06;
+  ctx.save();ctx.font=font;const m=ctx.measureText(ch);
+  const bw=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)||m.width,bh=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)||parseFloat(font.split(' ')[1]);
+  let sx=(w-2*g)/bw,sy=(h-2*g)/bh;
+  if(sx>sy*1.5)sx=sy*1.5; if(sy>sx*2.2)sy=sx*2.2; // 지나치게 늘어나지 않게
+  const ox=(w-2*g-bw*sx)/2,oy=(h-2*g-bh*sy)/2;
+  ctx.translate(x+g+ox,y+g+oy);ctx.scale(sx,sy);ctx.fillText(ch,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);ctx.restore();
+}
+async function drawStamp(){
+  const cv=$('stcv'),ctx=cv.getContext('2d'),S=cv.width;ctx.clearRect(0,0,S,S);
+  const {err,chars}=stampChars();$('sterr').textContent=err;
+  const arr=mode()==='hj'?ST_HJ:ST_KO;const [fam,w]=arr[+$('stf').value]||arr[0];
+  const col=$('stc').value;const shape=$('sts').value;const bw=S*0.045;
+  if(!chars.length){ctx.fillStyle='#8A8A80';ctx.font='700 '+(S*0.06)+'px sans-serif';ctx.textAlign='center';ctx.fillText(err?'':'이름을 넣어 주세요',S/2,S/2);ctx.textAlign='start';return;}
+  await ready(fam,w,chars.join(''));
+  ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=bw;
+  let inner;
+  if(shape==='circle'){ctx.beginPath();ctx.arc(S/2,S/2,S/2-bw/2-S*0.02,0,Math.PI*2);ctx.stroke();const r=S/2-bw-S*0.05;const s=r*Math.SQRT2*1.02;inner=[(S-s)/2,(S-s)/2,s];}
+  else{const m=bw/2+S*0.02;ctx.beginPath();ctx.roundRect?ctx.roundRect(m,m,S-2*m,S-2*m,S*0.04):ctx.rect(m,m,S-2*m,S-2*m);ctx.stroke();const s=S-2*(bw+S*0.06);inner=[(S-s)/2,(S-s)/2,s];}
+  const font=w+' '+Math.round(S*0.3)+'px "'+fam+'"';
+  cells(chars.length,...inner).forEach((c,i)=>drawChar(ctx,chars[i],font,c));
+  if($('str').checked){ // 인주 느낌: 작은 빈틈을 흩뿌림
+    const save=seed;ctx.save();ctx.globalCompositeOperation='destination-out';
+    for(let i=0;i<900;i++){const x=rnd()*S,y=rnd()*S,r=rnd()*S*0.006+S*0.001;ctx.globalAlpha=0.35+rnd()*0.65;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+    for(let i=0;i<12;i++){const x=rnd()*S,y=rnd()*S;ctx.globalAlpha=0.25;ctx.beginPath();ctx.ellipse(x,y,S*(0.02+rnd()*0.05),S*(0.004+rnd()*0.01),rnd()*Math.PI,0,Math.PI*2);ctx.fill();}
+    ctx.restore();seed=save;
+  }
+}
+document.querySelectorAll('input[name=sm]').forEach(r=>r.onchange=()=>{const hj=mode()==='hj';$('hjnote').hidden=!hj;$('stn').placeholder=hj?'예: 洪吉童':'예: 홍길동';$('stisuf').textContent=hj?"'印'":"'인'";setStFonts();drawStamp();});
+['stn'].forEach(id=>$(id).addEventListener('input',()=>deb('st',drawStamp)));
+['sts','stf','stc','sti','str'].forEach(id=>$(id).addEventListener('change',drawStamp));
+$('stseed').onclick=()=>{seed=Math.floor(Math.random()*1e6)+1;drawStamp();};
+$('stsave').onclick=()=>{if(!stampChars().chars.length){say('도장에 넣을 이름을 먼저 적어 주세요.');return;}save($('stcv'),'도장.png');};
+$('stcopy').onclick=()=>{if(!stampChars().chars.length){say('도장에 넣을 이름을 먼저 적어 주세요.');return;}copy($('stcv'));};
+setStFonts();
+// ── 손으로 그리기 ──
+const pad=$('pad'),pctx=pad.getContext('2d');let drawing=false,last=null,dirty=false;
+function sizePad(){const r=pad.getBoundingClientRect();if(!r.width)return;const img=dirty?pad.toDataURL():null;pad.width=Math.round(r.width*SC);pad.height=Math.round(r.height*SC);if(img){const i=new Image();i.onload=()=>pctx.drawImage(i,0,0,pad.width,pad.height);i.src=img;}}
+function pt(e){const r=pad.getBoundingClientRect();return [(e.clientX-r.left)*SC,(e.clientY-r.top)*SC];}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=true;last=pt(e);pctx.lineCap='round';pctx.lineJoin='round';pctx.strokeStyle=$('drc').value;pctx.lineWidth=+$('drw').value*SC;pctx.beginPath();pctx.arc(last[0],last[1],pctx.lineWidth/2,0,Math.PI*2);pctx.fillStyle=pctx.strokeStyle;pctx.fill();dirty=true;});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);pctx.beginPath();pctx.moveTo(last[0],last[1]);const mx=(last[0]+p[0])/2,my=(last[1]+p[1])/2;pctx.quadraticCurveTo(last[0],last[1],mx,my);pctx.lineTo(p[0],p[1]);pctx.stroke();last=p;});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>pad.addEventListener(ev,()=>{drawing=false;}));
+$('drclr').onclick=()=>{pctx.clearRect(0,0,pad.width,pad.height);dirty=false;$('outbox').hidden=true;say('지웠어요.');};
+function trimmed(){
+  const w=pad.width,h=pad.height,d=pctx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
+  if(x1<0)return null;const p=12*SC;x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(w-1,x1+p);y1=Math.min(h-1,y1+p);
+  const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(pad,x0,y0,c.width,c.height,0,0,c.width,c.height);return c;
+}
+$('drsave').onclick=()=>{const c=trimmed();if(!c){say('먼저 칸 안에 서명을 그려 주세요.');return;}save(c,'서명_손글씨.png');};
+$('drcopy').onclick=()=>{const c=trimmed();if(!c){say('먼저 칸 안에 서명을 그려 주세요.');return;}copy(c);};
+addEventListener('resize',()=>{if(!$('p-dr').hidden)sizePad();});
+renderEN();renderKO();
+
+</script>
+</body>
+</html>

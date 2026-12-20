@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일정·약속 관리 | 커리어포레스트</title>
+<meta name="description" content="약속을 적어 두고 날짜순으로 챙겨 보는 앱이에요. 일정은 이 기기에만 저장되고, 달력 파일로 내려받을 수 있어요.">
+<style>
+:root{--forest:#2D5A3D;--forest2:#2F6B45;--gold:#C9A84C;--goldink:#7A5A12;--cream:#F5F0E8;--cream2:#EDE7DA;--line:#E2D8C3;--ink:#2C2C2C;--sub:#55554F;--white:#fff;--danger:#9E2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--forest)}
+.lead{margin:0 0 14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--forest2);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--forest)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.privacy{background:#fff;border-left:5px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+.item.past{opacity:.75}.item.done .tt{text-decoration:line-through;color:var(--sub)}
+.dd{min-width:72px;text-align:center;font-weight:900;font-size:18px;color:var(--forest);background:var(--cream);border-radius:10px;padding:8px 4px}
+.dd.today{background:var(--forest);color:#fff}
+.tt{font-weight:800}.meta{font-size:14px;color:var(--sub)}
+.item .btn{min-height:44px;padding:0 12px;font-size:15px}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="../index.html#tools">← 도구 모음으로</a></nav>
+<main class="wrap">
+
+<h1>일정·약속 관리</h1>
+<p class="lead">약속을 적어 두면 날짜순으로 정리하고 D-day를 보여 줘요. 휴대폰 달력에 넣는 파일도 만들 수 있어요.</p>
+<section class="card">
+  <label for="t">무슨 일정인가요?</label><input id="t" maxlength="60" placeholder="예: 병원 예약, 동창 모임">
+  <div class="row"><div style="flex:1;min-width:150px"><label for="d">날짜</label><input type="date" id="d"></div>
+  <div style="flex:1;min-width:150px"><label for="tm">시간(선택)</label><input type="time" id="tm"></div></div>
+  <label for="m">메모(선택)</label><input id="m" maxlength="100" placeholder="예: 신분증 챙기기">
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn full" id="add">일정 추가</button>
+  <div class="privacy">적은 일정은 <b>이 휴대폰(브라우저)에만</b> 저장돼요. 서버로 보내지 않아요. 같이 쓰는 컴퓨터라면 다 쓴 뒤 「모두 지우기」를 눌러 주세요.</div>
+</section>
+<section class="card">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:20px">내 일정 <span id="cnt" class="badge"></span></h2>
+  <div class="row"><button class="btn line" id="ics">달력 파일 받기</button><button class="btn warn" id="wipe">모두 지우기</button></div></div>
+  <p class="note" id="wipemsg" aria-live="polite"></p>
+  <ul id="list" style="list-style:none;padding:0;margin:10px 0 0"></ul>
+</section>
+
+</main>
+<script>
+
+const KEY='soop_schedule_v1';
+const $=id=>document.getElementById(id);
+function load(){try{const a=JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a)?a:[];}catch(e){return [];}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){$('err').textContent='이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 사라져요.';}}
+let items=load();
+// 오늘 날짜(한국 시간 기준 기기 날짜) — 원본은 UTC 기준이라 아침 9시 전엔 어제로 들어가던 문제 수정
+function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+$('d').value=localISO(new Date());
+function dinfo(s){const t=new Date();t.setHours(0,0,0,0);const x=new Date(s+'T00:00:00');const n=Math.round((x-t)/86400000);
+  return n===0?{l:'오늘',c:'today'}:n<0?{l:'지남',c:'past'}:{l:'D-'+n,c:''};}
+function fmt(s){const x=new Date(s+'T00:00:00');return (x.getMonth()+1)+'월 '+x.getDate()+'일('+'일월화수목금토'[x.getDay()]+')';}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(){
+  const L=$('list'); L.innerHTML=''; $('cnt').textContent=items.length+'개';
+  if(!items.length){L.appendChild(el('li','note','아직 등록된 일정이 없어요. 위에서 첫 일정을 추가해 보세요.'));return;}
+  [...items].sort((a,b)=>(a.d+(a.tm||'')).localeCompare(b.d+(b.tm||''))).forEach(it=>{
+    const di=dinfo(it.d); const li=el('li','item '+di.c+(it.done?' done':''));
+    li.appendChild(el('div','dd '+di.c,di.l));
+    const bd=el('div'); bd.style.flex='1'; bd.appendChild(el('div','tt',it.t)); bd.appendChild(el('div','meta',fmt(it.d)+(it.tm?' · '+it.tm:'')));
+    if(it.m) bd.appendChild(el('div','meta','메모: '+it.m)); li.appendChild(bd);
+    const b1=el('button','btn line',it.done?'되돌리기':'완료'); b1.onclick=()=>{it.done=!it.done;save();render();};
+    const b2=el('button','btn warn','삭제'); b2.setAttribute('aria-label',it.t+' 삭제'); b2.onclick=()=>{items=items.filter(x=>x.id!==it.id);save();render();};
+    const bx=el('div','row'); bx.style.flexDirection='column'; bx.append(b1,b2); li.appendChild(bx); L.appendChild(li);
+  });
+}
+$('add').onclick=()=>{const t=$('t').value.trim(),d=$('d').value;
+  if(!t){$('err').textContent='무슨 일정인지 적어 주세요.';$('t').focus();return;}
+  if(!d){$('err').textContent='날짜를 골라 주세요.';$('d').focus();return;}
+  $('err').textContent=''; items.push({id:Date.now(),t,d,tm:$('tm').value,m:$('m').value.trim(),done:false}); save();
+  $('t').value='';$('tm').value='';$('m').value=''; render(); $('t').focus();};
+let armed=false;
+$('wipe').onclick=()=>{ if(!items.length){$('wipemsg').textContent='지울 일정이 없어요.';return;}
+  if(!armed){armed=true;$('wipe').textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{armed=false;$('wipe').textContent='모두 지우기';},4000);return;}
+  items=[]; try{localStorage.removeItem(KEY);}catch(e){} armed=false; $('wipe').textContent='모두 지우기'; $('wipemsg').textContent='이 기기에 저장된 일정을 모두 지웠어요.'; render();};
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+$('ics').onclick=()=>{ const todo=items.filter(x=>!x.done); if(!todo.length){$('wipemsg').textContent='달력에 넣을 일정이 없어요.';return;}
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//careerforest//schedule//KO'];
+  todo.forEach(x=>{const ds=x.d.replace(/-/g,''); L.push('BEGIN:VEVENT','UID:'+x.id+'@careerforest-schedule','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z');
+    if(x.tm){const t=x.tm.replace(':','')+'00'; L.push('DTSTART;TZID=Asia/Seoul:'+ds+'T'+t);} else {const n=new Date(x.d+'T00:00:00');n.setDate(n.getDate()+1); L.push('DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+localISO(n).replace(/-/g,''));}
+    L.push('SUMMARY:'+icsEsc(x.t)); if(x.m)L.push('DESCRIPTION:'+icsEsc(x.m)); L.push('END:VEVENT');});
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'})); a.download='내일정.ics'; document.body.appendChild(a); a.click(); a.remove();
+  $('wipemsg').textContent='달력 파일을 내려받았어요. 파일을 열면 휴대폰·PC 달력에 넣을 수 있어요.';};
+render();
+
+</script>
+</body>
+</html>

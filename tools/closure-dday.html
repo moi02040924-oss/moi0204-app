@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폐업 D-day 관리 봇 (시험판) | 커리어포레스트</title>
+<meta name="description" content="폐업(예정)일을 기준으로 폐업신고·부가가치세·4대보험·근로자 정산·종합소득세 등 행정 절차 기한을 개인별로 역산해 일정표와 체크리스트로 안내하는 규칙 기반 데모. 외부 호출 없음·실명·연락처 입력 없음.">
+<style>
+  /* 커리어숲 폐업 D-day 관리 봇 v2 — 맑은 하늘빛 진로센터
+     주조색 남청 #2F5D8A · 바탕 #F4F8FB · 겨자 포인트 #E0A63B(극소량) · 본문 #1C2A38 */
+  :root{
+    --forest:#2D5A3D; --forest-2:#24482F; --forest-3:#3D7A52; --navy:#24402E;
+    --gold:#C9A84C; --gold-bg:#F7EFD9; --clay:#3D7A52; --navy-bg:#E7EFE8;
+    --bg:#F5F0E8; --surface:#FFFFFF; --surface-2:#EDE7DA; --line:#E2D8C3;
+    --ink:#2C2C2C; --sub:#55554F; --brand:#2D5A3D; --brand-ink:#FFFFFF;
+    --ok:#2D5A3D; --okbg:#E7EFE8; --warn:#7A5A12; --warnbg:#F7EFD9; --danger:#9E2A22; --dangerbg:#F7E8E6;
+    --tag:#E7EFE8; --tagink:#24402E;
+    --shadow:0 2px 10px rgba(28,42,56,.08);
+    --radius:6px; --maxw:1080px;
+  }
+  html[data-theme="dark"]{
+    --forest:#8FB4D6; --forest-2:#8FB4D6; --forest-3:#6E9CC4; --navy:#A9C3DE;
+    --gold:#E3C16A; --gold-bg:#3A311C; --clay:#A9C3DE; --navy-bg:#1B2533;
+    --bg:#11161B; --surface:#182029; --surface-2:#1E2833; --line:#314050;
+    --ink:#EDF2F6; --sub:#A8B6C2; --brand:#8FB4D6; --brand-ink:#102033;
+    --ok:#8FB4D6; --okbg:#173042; --warn:#E3C16A; --warnbg:#3A311C; --danger:#EB948C; --dangerbg:#36201D;
+    --tag:#1C2C3A; --tagink:#D0E4F4;
+    --shadow:0 4px 16px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.6;font-size:16.5px;-webkit-text-size-adjust:100%;overflow-wrap:anywhere;word-break:keep-all}
+  a{color:var(--forest-2)}
+  button,input,select,textarea{font-family:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  .wrap.main{padding-bottom:72px}
+
+  /* 상단 브랜드 바 */
+  .topbar{background:var(--brand);color:var(--brand-ink);border-bottom:1px solid color-mix(in srgb,var(--brand-ink) 18%,transparent)}
+  .topbar .inner{max-width:var(--maxw);margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .home{display:flex;align-items:center;gap:8px;color:var(--brand-ink);min-width:0;flex:1 1 260px}
+  .brand-org{font-size:13px;font-weight:700;opacity:.88;letter-spacing:-.01em;padding-right:8px;border-right:1px solid color-mix(in srgb,var(--brand-ink) 35%,transparent);white-space:nowrap}
+  .brand-title{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .brand-ver{font-size:12px;font-weight:700;padding:1px 6px;border:1px solid color-mix(in srgb,var(--brand-ink) 45%,transparent);border-radius:4px;opacity:.92;white-space:nowrap}
+  .top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .topbtn{min-height:36px;padding:0 12px;border-radius:4px;border:1px solid color-mix(in srgb,var(--brand-ink) 45%,transparent);background:transparent;
+    color:var(--brand-ink);cursor:pointer;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .topbtn:hover{background:color-mix(in srgb,var(--brand-ink) 12%,transparent)}
+  .topbtn.demo{background:var(--brand-ink);color:var(--brand);border-color:var(--brand-ink);font-weight:800}
+  .topbtn.demo:hover{filter:brightness(.95);background:var(--brand-ink)}
+  @media(max-width:680px){
+    .brand-org{display:none}
+    .brand-title{font-size:17px}
+    .topbar .inner{padding:8px 12px}
+    .top-actions{width:100%;justify-content:flex-start}
+  }
+
+  /* 개인정보 · 로컬 처리 1줄 */
+  .privstrip{background:var(--surface);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+  .privstrip .inner{max-width:var(--maxw);margin:0 auto;padding:6px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .privstrip b{color:var(--forest)}
+  .priv-more{display:inline-block}
+  .priv-more summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--forest);text-decoration:underline;text-underline-offset:2px}
+  .priv-more summary::-webkit-details-marker{display:none}
+  .priv-detail{margin-top:6px;padding:8px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;font-size:13.5px;color:var(--ink);line-height:1.55}
+
+  /* 3단계 진행 막대 */
+  .stepnav{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+  .stepnav .inner{max-width:var(--maxw);margin:0 auto;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .stepnav button{appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;padding:10px 8px;display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:3px solid transparent;font-family:inherit;text-align:left}
+  .stepnav button .n{width:24px;height:24px;border-radius:4px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;background:var(--surface-2);color:var(--sub)}
+  .stepnav button .lb{display:flex;flex-direction:column;gap:0;min-width:0}
+  .stepnav button .lb b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .stepnav button .st-status{font-size:12px;font-weight:700;color:var(--sub)}
+  .stepnav button.on{border-bottom-color:var(--brand)}
+  .stepnav button.on .n{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .stepnav button.done .n{background:var(--navy-bg);color:var(--navy);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+  .stepnav button:hover .lb b{color:var(--forest)}
+  @media(max-width:560px){
+    .stepnav button{padding:8px 6px;gap:6px;min-height:48px}
+    .stepnav button .lb b{font-size:13px}
+  }
+
+  .step{display:none;padding-top:8px}
+  .step.on{display:block}
+
+  .stephead{margin:16px 0 8px;display:flex;flex-direction:column;gap:4px}
+  .stephead-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .kicker{font-size:13px;font-weight:800;color:var(--sub)}
+  .kicker .k{color:var(--forest);margin-right:6px}
+  h2.sec{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.28;color:var(--ink)}
+  .sec-lead{color:var(--sub);font-size:15px;max-width:860px;margin:2px 0 0}
+  @media(max-width:620px){h2.sec{font-size:20px}}
+  @media(max-width:560px){
+    .sec-lead{display:none}
+    .stephead{margin:10px 0 4px}
+    .stephead-top{flex-direction:column;align-items:flex-start;gap:2px}
+    .todo-banner{align-items:flex-start;flex-direction:column;gap:6px;padding:10px 12px}
+    .privstrip .inner{padding:6px 12px}
+    label .hint{font-size:13px}
+  }
+
+  .todo-banner{margin:10px 0 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:4px;padding:10px 14px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .todo-tag{font-size:12.5px;font-weight:800;color:var(--brand-ink);background:var(--brand);padding:2px 8px;border-radius:3px;flex:none}
+  .todo-text{flex:1;min-width:200px;font-weight:600}
+
+  .demo-note{margin:0 0 16px;background:var(--gold-bg);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+    border-radius:4px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
+  .demo-note[hidden]{display:none}
+  .demo-note b{color:var(--navy)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px}
+  .card h3{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .cnum{display:inline-block;font-size:13px;font-weight:800;color:var(--brand);border-left:3px solid var(--brand);padding-left:8px;margin-right:4px;letter-spacing:.02em}
+
+  label{display:block;font-size:16px;font-weight:700;color:var(--ink);margin:16px 0 6px}
+  label .hint{display:block;font-size:13.5px;font-weight:600;color:var(--sub);margin-top:2px}
+  select,input[type=date]{width:100%;padding:11px 12px;border-radius:4px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:16.5px;min-height:46px}
+  input:focus,select:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:1px;border-color:var(--brand)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:9px 14px;
+    font-size:15px;cursor:pointer;user-select:none;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+  .chip:hover{border-color:var(--brand);color:var(--forest)}
+  .chip.on{background:var(--navy-bg);color:var(--navy);border-color:var(--brand);font-weight:700}
+
+  .btn,.btn2{appearance:none;border-radius:4px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .btn{margin-top:8px;width:100%;padding:14px 16px;border:0;background:var(--brand);color:var(--brand-ink);
+    font-size:17px;font-weight:800;min-height:52px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  .btn2{padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:15px;font-weight:700;min-height:44px}
+  .btn2:hover{border-color:var(--brand);color:var(--forest);background:var(--surface-2)}
+  .btn2.main{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:800}
+  .btn2.main:hover{color:var(--brand-ink);background:var(--brand);filter:brightness(1.08)}
+  .btn-quiet{margin-top:10px;border:0;background:transparent;color:var(--sub);font-size:13.5px;font-weight:700;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:2px}
+  .btn-quiet:hover{color:var(--forest)}
+
+  .actionrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .actionrow .btn2{flex:1;min-width:130px}
+  .navrow{display:flex;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+  .navrow .btn2{flex:1;min-height:52px;font-size:16px}
+  .navrow .go{flex:2;background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-size:17px;font-weight:800}
+  .navrow .go:hover{color:var(--brand-ink);background:var(--brand);filter:brightness(1.08)}
+  .muted{color:var(--sub);font-size:14px;margin-top:10px}
+
+  .empty{color:var(--sub);text-align:center;padding:40px 16px;font-size:15.5px;line-height:1.8;background:var(--surface);border:1px dashed var(--line);border-radius:6px}
+  .empty b{color:var(--ink)}
+
+  /* A4 공식 서식 */
+  .paper{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:28px 28px 32px;color:var(--ink)}
+  .doc-org{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.04em}
+  .paper h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:4px 0 4px;padding-bottom:8px;border-bottom:3px solid var(--brand);color:var(--ink)}
+  .doc-sub{margin:8px 0 16px;color:var(--sub);font-size:13.5px}
+  .doc-gold{height:3px;width:72px;background:var(--gold);margin:8px 0 0}
+  table.doc-meta,table.sched,table.check{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.doc-meta th,table.doc-meta td,table.sched th,table.sched td,table.check th,table.check td{
+    border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  table.doc-meta th,table.sched th,table.check th{background:var(--surface-2);color:var(--navy);font-weight:800;width:18%;white-space:nowrap}
+  table.doc-meta td.blank{height:28px;background:repeating-linear-gradient(-45deg,transparent,transparent 6px,color-mix(in srgb,var(--line) 55%,transparent) 6px,color-mix(in srgb,var(--line) 55%,transparent) 7px)}
+  .paper h3{font-size:18px;font-weight:800;margin:24px 0 8px;padding-left:8px;border-left:3px solid var(--brand)}
+  .sumrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+  .sumrow div{border:1px solid var(--line);border-radius:4px;padding:12px;text-align:center;background:var(--surface-2)}
+  .sumrow b{display:block;font-size:22px;color:var(--brand);font-weight:800}
+  .sumrow span{font-size:13px;color:var(--sub)}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0}
+  @media(max-width:560px){
+    .paper{padding:16px 14px 20px}
+    .sumrow{grid-template-columns:1fr}
+    table.doc-meta,table.sched,table.check{font-size:13px}
+    table.doc-meta th,table.doc-meta td,table.sched th,table.sched td,table.check th,table.check td{padding:7px 8px}
+  }
+  .st{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+  .st.past{background:var(--surface-2);color:var(--sub)}
+  .st.soon{background:var(--dangerbg);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,var(--line))}
+  .st.warn{background:var(--warnbg);color:var(--warn);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+  .st.ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+  .chkbox{display:inline-block;width:14px;height:14px;border:1.5px solid var(--navy);border-radius:2px;margin-right:8px;vertical-align:middle;background:var(--surface)}
+  .omit{font-size:14.5px;color:var(--sub);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+  .omit b{color:var(--ink)}
+  .glist,.signal{display:flex;flex-direction:column;gap:8px}
+  .gitem,.sig{border:1px solid var(--line);border-radius:4px;padding:11px 13px;font-size:14.5px;background:var(--surface-2)}
+  .sig{border-left:4px solid var(--line)}
+  .sig.g{border-left-color:var(--brand);background:var(--okbg)}
+  .sig.y{border-left-color:var(--gold);background:var(--warnbg)}
+  .sig.r{border-left-color:var(--danger);background:var(--dangerbg)}
+  .notice{margin-top:20px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;font-size:13.5px;color:var(--sub);background:var(--surface-2)}
+  .notice b{color:var(--danger)}
+
+  /* 지원제도 로드맵 */
+  .rmtrack{margin-top:8px}
+  .rmhead{font-size:16px;font-weight:800;margin:20px 0 10px;padding:10px 14px;border-radius:4px;background:var(--navy-bg);color:var(--navy);border:1px solid var(--line)}
+  .rmhead.b{background:var(--surface-2)}
+  .rmstep{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-bottom:8px;align-items:flex-start}
+  .rmstep .n{width:28px;height:28px;border-radius:4px;background:var(--brand);color:var(--brand-ink);font-weight:800;font-size:14px;display:grid;place-items:center;flex:none}
+  .rmstep .bd{flex:1;min-width:0}
+  .rmstep .bd b{font-size:16px;font-weight:800}
+  .rmstep .bd p{margin:4px 0 0;font-size:14.5px;color:var(--sub);line-height:1.6}
+  .rmstep .bd .cond{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--warn);background:var(--warnbg);border-radius:3px;padding:2px 8px}
+  .rmstep .go{align-self:center;text-decoration:none;font-size:13.5px;font-weight:800;color:var(--brand-ink);background:var(--brand);border-radius:4px;padding:9px 13px;white-space:nowrap;flex:none}
+  .rmstep .go:hover{filter:brightness(1.08)}
+  .agmap{margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:13px 15px;font-size:14.5px;color:var(--sub);line-height:1.7}
+  .agmap b{color:var(--forest)}
+  .agsub{font-size:14.5px;color:var(--sub);margin:0 0 8px}
+  @media(max-width:560px){.rmstep{flex-wrap:wrap}.rmstep .go{width:100%;text-align:center;margin-top:8px}}
+
+  .foot{margin-top:32px;color:var(--sub);font-size:13px;text-align:center;line-height:1.8;border-top:1px solid var(--line);padding:20px 8px 8px}
+
+  @page{size:A4;margin:14mm 13mm}
+  @media print{
+    .topbar,.privstrip,.stepnav,.todo-banner,.demo-note,.navrow,.actionrow,.btn,.btn2,.btn-quiet,.no-print,.foot{display:none !important}
+    body{background:#fff;color:#1C2A38;font-size:11pt}
+    .wrap{max-width:none;padding:0}
+    .step{display:none !important}
+    .step.on{display:block !important;padding:0}
+    .stephead{display:none}
+    .paper{border:0;border-radius:0;padding:0;box-shadow:none;background:#fff}
+    .sumrow div,.st,.sig,.gitem,.notice,table.doc-meta th,table.sched th,table.check th,.chkbox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:inherit;text-decoration:none}
+    .rmstep .go{border:1px solid #2F5D8A;color:#2F5D8A;background:#fff}
+  }
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+
+  .formmsg{margin:10px 0 0;padding:10px 12px;border-radius:6px;background:var(--dangerbg);color:var(--danger);font-weight:700}
+  .formmsg:empty{display:none}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="../index.html#tools">← 도구 모음으로</a></nav>
+<div class="topbar">
+  <div class="inner">
+    <div class="home">
+      <span class="brand-org">커리어포레스트</span>
+      <span class="brand-title">폐업 D-day 관리 봇</span>
+      <span class="brand-ver">시험판</span>
+    </div>
+    <div class="top-actions no-print">
+      <button type="button" class="topbtn demo" id="demoFill">체험 예시 채우기</button>
+      <button type="button" class="topbtn" id="themeBtn" aria-label="밝게/어둡게 전환" title="밝게/어둡게">어둡게</button>
+    </div>
+  </div>
+</div>
+
+<div class="privstrip no-print" style="background:#F7EFD9"><div class="inner"><span><b>시험판이에요.</b> 2027년 기준으로 법정 기한·지원제도 내용이 바뀔 수 있어요. 신청 전에 관할 기관 공식 안내를 꼭 확인해 주세요.</span></div></div>
+<div class="privstrip no-print">
+  <div class="inner">
+    <span><b>실명·연락처 입력 없음 (로컬 처리)</b> · 입력값은 저장·전송되지 않으며, 이 브라우저 안에서만 계산됩니다.</span>
+    <details class="priv-more">
+      <summary>처리 방식 안내</summary>
+      <div class="priv-detail">모든 일정은 규칙 기반(같은 입력 = 같은 결과)으로 이 브라우저 안에서만 계산합니다. 외부 인공지능을 호출하지 않습니다. 화면 밝기 선택만 이 기기에 기억되며, 폐업일·선택 항목은 저장하지 않습니다. 결과는 참고 자료이며 법률·세무 자문이 아닙니다.</div>
+    </details>
+  </div>
+</div>
+
+<div class="stepnav" id="top">
+  <div class="inner" aria-label="3단계 이동">
+    <button type="button" data-step="1" class="on" id="nav1"><span class="n">1</span><span class="lb"><b>상황 입력</b><span class="st-status" id="stStat1">대기</span></span></button>
+    <button type="button" data-step="2" id="nav2"><span class="n">2</span><span class="lb"><b>일정표</b><span class="st-status" id="stStat2">대기</span></span></button>
+    <button type="button" data-step="3" id="nav3"><span class="n">3</span><span class="lb"><b>지원제도</b><span class="st-status" id="stStat3">안내</span></span></button>
+  </div>
+</div>
+
+<div class="wrap main">
+
+  <section class="step on" id="step1">
+    <div class="stephead">
+      <div class="stephead-top">
+        <h2 class="sec">내 상황 입력</h2>
+        <div class="kicker"><span class="k">1단계 / 3</span> 폐업일과 사업 형태를 확인합니다</div>
+      </div>
+      <p class="sec-lead">폐업(예정)일과 사업자 유형, 해당하는 추가 상황만 고르면 행정 기한을 날짜순으로 정리해 드립니다. 기한은 일반 대표기준이며, 실제 신고 전에는 관할 기관에서 확인이 필요합니다.</p>
+    </div>
+
+    <div class="todo-banner">
+      <span class="todo-tag">지금 할 일</span>
+      <span class="todo-text">폐업(예정)일과 사업자 유형을 확인하고, 해당하는 추가 상황을 고른 뒤 「일정표 만들기」를 누르세요.</span>
+    </div>
+
+    <div class="demo-note" id="demoNote" hidden>
+      <b>가상 예시입니다.</b> 개인사업자(일반과세) 동네 분식점을 가정했습니다. 직원이 있고, 보증금 미반환 우려와 정책자금이 있는 상황이며 폐업 예정일은 2026년 12월 20일입니다. 실제 날짜로 바꾼 뒤 다시 「일정표 만들기」를 누르시면 됩니다.
+    </div>
+
+    <div class="card">
+      <h3><span class="cnum">01</span> 기본 정보</h3>
+
+      <label for="closeDate">폐업(예정)일
+        <span class="hint">가게를 닫는 날, 또는 닫기로 정한 날을 넣으세요. 비어 있으면 일정표를 만들 수 없습니다.</span>
+      </label>
+      <input type="date" id="closeDate" min="2000-01-01" max="2099-12-31">
+<p class="formmsg" id="formMsg" role="alert"></p>
+
+      <label for="bizType">사업자 유형
+        <span class="hint">세금 신고 방법이 달라질 수 있어, 사업자등록증에 적힌 유형을 고르세요.</span>
+      </label>
+      <select id="bizType">
+        <option value="personal">개인사업자 (일반과세 — 세금계산서를 발행하는 보통 개인사업자)</option>
+        <option value="simple">개인사업자 (간이과세 — 매출이 적어 간단한 방식으로 부가세를 내는 개인사업자)</option>
+        <option value="corp">법인사업자</option>
+      </select>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3><span class="cnum">02</span> 추가 상황 <span style="font-weight:600;color:var(--sub);font-size:14.5px">해당하는 항목만 고르세요. 없으면 건너뛰어도 됩니다.</span></h3>
+      <div class="chips" id="conds" role="group" aria-label="추가 상황">
+        <button type="button" class="chip" data-k="staff" aria-pressed="false">직원(근로자) 있음</button>
+        <button type="button" class="chip" data-k="deposit" aria-pressed="false">보증금 미반환 우려</button>
+        <button type="button" class="chip" data-k="loan" aria-pressed="false">정책자금·대출 있음</button>
+      </div>
+      <p class="muted">직원이 있으면 임금·퇴직금 정산과 해고 예고가, 보증금을 받지 못할 우려가 있으면 임차권등기명령(이사 후에도 보증금 권리를 지키는 법원 신청)이, 정책자금·대출이 있으면 상환·조정 상담이 일정에 더해집니다.</p>
+    </div>
+
+    <div class="navrow">
+      <button type="button" class="btn go" id="run" style="flex:1;border:0;border-radius:4px">일정표 만들기</button>
+    </div>
+    <button type="button" class="btn-quiet" id="clearInputs">입력 내용 비우기</button>
+    <p class="muted">입력값(날짜·선택)은 저장·전송되지 않으며, 실명·주민등록번호 등 개인정보 입력란이 없습니다. 결과는 상담·행정 준비용 참고 자료입니다.</p>
+  </section>
+
+  <section class="step" id="step2">
+    <div class="stephead">
+      <div class="stephead-top">
+        <h2 class="sec">나의 폐업 행정 일정표</h2>
+        <div class="kicker"><span class="k">2단계 / 3</span> 날짜순으로 확인하고 출력합니다</div>
+      </div>
+      <p class="sec-lead">아래 서식은 인쇄하면 A4 참고 문서로 쓸 수 있습니다. 성명과 연락처는 필요한 분만 손으로 적으세요.</p>
+    </div>
+
+    <div class="todo-banner">
+      <span class="todo-tag">지금 할 일</span>
+      <span class="todo-text" id="todo2">일정표를 확인한 뒤 「인쇄하기」로 가져가거나, 다음 단계에서 지원제도를 이어서 보세요.</span>
+    </div>
+
+    <div id="result">
+      <div class="empty">아직 일정표가 없습니다. 1단계에서 폐업(예정)일을 넣고 <b>「일정표 만들기」</b>를 누르세요. 바로 보시려면 위쪽 <b>「체험 예시 채우기」</b>를 이용하셔도 됩니다.</div>
+    </div>
+
+    <div class="navrow no-print">
+      <button type="button" class="btn2" data-go="1">이전: 상황 수정</button>
+      <button type="button" class="btn2 go" data-go="3">다음: 지원제도 보기</button>
+    </div>
+  </section>
+
+  <section class="step" id="step3">
+    <div class="stephead">
+      <div class="stephead-top">
+        <h2 class="sec">폐업에서 재취업까지, 지원제도 안내</h2>
+        <div class="kicker"><span class="k">3단계 / 3</span> 신청 순서를 확인합니다</div>
+      </div>
+    </div>
+
+    <div class="todo-banner">
+      <span class="todo-tag">지금 할 일</span>
+      <span class="todo-text">일정표와 함께, 해당하는 지원을 순서대로 확인하세요. 금액·요건은 해마다 바뀔 수 있어 신청 전에 각 사이트에서 확인이 필요합니다.</span>
+    </div>
+
+    <p class="agsub">폐업 결정부터 재취업까지 단계별로 신청하는 공식 순서입니다. 금액·요건·인정 시간은 연도별로 바뀌니 신청 전 각 사이트에서 꼭 확인하세요. <b>확인 필요</b></p>
+
+    <div class="rmtrack">
+      <div class="rmhead">1단계 · 소상공인시장진흥공단 「희망리턴패키지」(가게를 정리하고 다시 일자리를 찾을 때 받는 지원)</div>
+      <div class="rmstep"><span class="n">1</span><div class="bd"><b>원스톱 폐업지원 신청 (점포 철거비)</b><p>폐업을 결정하면 점포 원상복구·철거 등 사업 정리 비용을 지원 신청할 수 있습니다. 온라인으로 접수합니다.</p></div><a class="go" href="https://hope.sbiz.or.kr" target="_blank" rel="noopener">신청 사이트</a></div>
+      <div class="rmstep"><span class="n">2</span><div class="bd"><b>원스톱 폐업지원 컨설팅 신청</b><p>세무·부동산·법률·재기 등 <b>5개 분야 중 3개</b>를 골라 전문 상담을 받습니다.</p></div><a class="go" href="https://www.sbiz.or.kr/nhrp/cnsl/bsnsArngCnslInfo.do" target="_blank" rel="noopener">신청 사이트</a></div>
+      <div class="rmstep"><span class="n">3</span><div class="bd"><b>재취업 기초교육 신청 (지식배움터)</b><p>소상공인 지식배움터 온라인 교육입니다. <b>20개 과정 중 5개 이상 수강하면 수료로 인정</b>됩니다. <span class="cond">확인 방법: 마이페이지의 수강 완료·인정 시간 (확인 필요)</span></p></div><a class="go" href="https://edu.sbiz.or.kr" target="_blank" rel="noopener">교육 사이트</a></div>
+      <div class="rmstep"><span class="n">4</span><div class="bd"><b>심화교육 신청 (현장에 참여하는 교육)</b><p>1:1 상담·직무적성검사·분임토의 등 현장 참여 교육입니다. 전직지원장려금(재취업을 돕는 지원금) 1차 요건과 이어집니다.</p></div><a class="go" href="https://www.sbiz.or.kr/nhrp/main.do" target="_blank" rel="noopener">신청 사이트</a></div>
+      <div class="rmstep"><span class="n">5</span><div class="bd"><b>전직지원장려금 1차 신청 (조건·서류)</b><p>최대 100만원 중 <b>1차 60만원</b> — 심화교육을 마치거나 취업하면 신청합니다. 신청서·수료증·취업 증빙 서류를 준비하세요. <span class="cond">금액·요건 확인 필요</span></p></div><a class="go" href="https://www.sbiz.or.kr/nhrp/main.do" target="_blank" rel="noopener">안내 사이트</a></div>
+      <div class="rmstep"><span class="n">6</span><div class="bd"><b>전직지원장려금 2차 신청</b><p><b>2차 40만원</b> — 취업 후 <b>60일 이상 근속</b>하면 신청합니다. 근속 증빙을 제출합니다. <span class="cond">금액·요건 확인 필요</span></p></div><a class="go" href="https://www.sbiz.or.kr/nhrp/main.do" target="_blank" rel="noopener">안내 사이트</a></div>
+    </div>
+
+    <div class="rmtrack">
+      <div class="rmhead b">2단계 · 고용노동부 「고용24」</div>
+      <div class="rmstep"><span class="n">7</span><div class="bd"><b>국민취업지원제도 신청</b><p>고용24에서 신청한 뒤 유형을 받습니다. Ⅰ유형은 구직촉진수당(구직 활동을 하는 동안 받는 수당)과 취업 지원 서비스, Ⅱ유형은 취업 지원 서비스입니다. 구직 등록 후 신청합니다.</p></div><a class="go" href="https://www.work24.go.kr" target="_blank" rel="noopener">신청 사이트</a></div>
+      <div class="rmstep"><span class="n">8</span><div class="bd"><b>1·2유형에 선정되지 않을 때 → 기초교육 수료 경로</b><p>유형에 선정되지 않으면, 희망리턴패키지 기초교육을 마친 뒤 <b>사업참여확인서</b>를 발급받아 연결하는 길이 있습니다. <span class="cond">발급 방법: 관할 고용센터·사이트 문의 (확인 필요)</span></p></div><a class="go" href="https://www.work24.go.kr" target="_blank" rel="noopener">문의 사이트</a></div>
+      <div class="rmstep"><span class="n">9</span><div class="bd"><b>국민내일배움카드 발급 신청</b><p>고용24에서 발급합니다(자격 확인 → 발급 신청서 → 동의). 직업훈련비를 지원받으며, 유형에 따라 본인 부담은 0~55%입니다.</p></div><a class="go" href="https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do" target="_blank" rel="noopener">발급 안내</a></div>
+    </div>
+
+    <p class="agmap"><b>상담 흐름 한눈에</b> — 폐업 확정 → ①②③④(희망리턴패키지 폐업·교육) → ⑤⑥(전직지원장려금) → ⑦⑧(국민취업지원) → ⑨(내일배움카드 직무훈련). 앞 단계의 일정표와 함께 보면 “언제·어디서·무엇을” 한눈에 확인할 수 있습니다.</p>
+
+    <div class="navrow no-print">
+      <button type="button" class="btn2" data-go="2">이전: 일정표로</button>
+    </div>
+  </section>
+
+  <p class="foot">
+    커리어포레스트 · 폐업 D-day 관리 봇 (시험판) · 외부 호출 없음 · 실명·연락처 입력 없음 · 로컬 처리<br>
+    법정 기한은 <b>고정정보(대표기준)</b>, 과태료·지원제도·시행 시점은 <b>변동정보</b>로 나누어 표기했으며, 정확한 적용은 정책 검증·관할 기관 확인이 필요합니다.
+  </p>
+</div>
+
+<aside class="cf-help" aria-label="상담 안내">
+  <h2>일정표를 들고 상담받아 보세요</h2>
+  <p>첫 상담은 무료예요. 인쇄하거나 「텍스트로 저장」한 일정표를 가져오시면 폐업 신고부터 재취업 지원까지 순서를 함께 짚어 드려요.</p>
+  <div class="cf-btns"><a class="cf-k" href="https://pf.kakao.com/_EJNlX" target="_blank" rel="noopener">카카오톡으로 상담 신청</a><a class="cf-t" href="tel:031-8043-8783">전화 031-8043-8783</a></div>
+  <p class="cf-note">이 도구는 스스로 생각을 정리하도록 돕는 참고용이에요. 입력한 내용은 서버로 보내지 않아요.</p>
+</aside>
+<script>
+/* ===== 다크모드 토글 (원본과 동일: cop-theme만 저장) ===== */
+(function initTheme(){
+  let t; try{ t=localStorage.getItem("cop-theme"); }catch(e){}
+  if(!t){ t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"; }
+  document.documentElement.setAttribute("data-theme",t);
+})();
+function paintThemeBtn(){
+  const d=document.documentElement.getAttribute("data-theme")==="dark";
+  const btn=document.getElementById("themeBtn");
+  btn.textContent=d?"밝게":"어둡게";
+  btn.setAttribute("aria-label", d?"밝은 화면으로 전환":"어두운 화면으로 전환");
+}
+paintThemeBtn();
+document.getElementById("themeBtn").onclick=()=>{
+  const c=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",c);
+  try{localStorage.setItem("cop-theme",c);}catch(e){} paintThemeBtn();
+};
+
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+const conds = new Set();
+let built=false;
+
+$$("#conds .chip").forEach(ch=>{
+  ch.setAttribute("aria-pressed","false");
+  ch.onclick=()=>{
+    ch.classList.toggle("on");
+    const on=ch.classList.contains("on");
+    ch.setAttribute("aria-pressed",on?"true":"false");
+    on?conds.add(ch.dataset.k):conds.delete(ch.dataset.k);
+    updateStepStatus();
+  };
+});
+
+function toISODate(d){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+
+function goStep(n){
+  $$(".step").forEach(el=>el.classList.remove("on"));
+  $("#step"+n).classList.add("on");
+  $$(".stepnav button").forEach(btn=>{
+    btn.classList.toggle("on", btn.getAttribute("data-step")===String(n));
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$(".stepnav button").forEach(btn=>{
+  btn.onclick=()=>goStep(Number(btn.getAttribute("data-step")));
+});
+$$("[data-go]").forEach(btn=>{
+  btn.onclick=()=>goStep(Number(btn.getAttribute("data-go")));
+});
+
+function updateStepStatus(){
+  const hasDate=!!$("#closeDate").value;
+  $("#stStat1").textContent = hasDate ? (conds.size?"입력 중":"날짜 선택") : "대기";
+  $("#nav1").classList.toggle("done", hasDate);
+  $("#stStat2").textContent = built ? "완료" : "대기";
+  $("#nav2").classList.toggle("done", built);
+}
+
+$("#closeDate").addEventListener("change", updateStepStatus);
+
+/* 날짜 유틸 — 원본 계산과 동일 */
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function lastDayOfMonth(d){ return new Date(d.getFullYear(), d.getMonth()+1, 0); }
+function fmt(d){ const w=["일","월","화","수","목","금","토"][d.getDay()];
+  return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. (${w})`; }
+function diffDays(a,b){
+  const ms=new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate());
+  return Math.round(ms/86400000);
+}
+
+const BIZ_LABEL = {personal:"개인사업자 (일반과세)",simple:"개인사업자 (간이과세)",corp:"법인사업자"};
+const COND_LABEL = {staff:"직원 있음",deposit:"보증금 미반환 우려",loan:"정책자금·대출"};
+
+function build(){
+  const val=$("#closeDate").value;
+  const fm=document.getElementById("formMsg");
+  if(!val){ if(fm){fm.textContent="폐업(예정)일을 먼저 골라 주세요.";} goStep(1); $("#closeDate").focus(); return; }
+  if(fm) fm.textContent="";
+  const close=new Date(val+"T00:00:00");
+  const today=new Date();
+  const biz=$("#bizType").value;
+
+  // ===== 규칙기반 기한 역산 (원본 대표기준 유지 · 확인 필요) =====
+  const items=[];
+
+  // 1. 폐업신고(사업자등록 폐업) — 폐업 후 지체 없이
+  items.push({ date: close, key:"폐업신고 (사업자등록을 닫는 신고)",
+    desc:"가게를 닫은 뒤에는 지체 없이 사업자등록 폐업을 신고하세요. 부가가치세 확정신고서에 ‘폐업’을 표시해 함께 신고할 수도 있습니다.",
+    where:"국세청 홈택스 · 관할 세무서", note:"" });
+
+  // 2. 부가가치세 확정신고·납부 — 폐업일이 속한 달의 말일부터 25일 이내
+  // 원본과 동일: 법인 여부와 관계없이 부가세 확정신고를 함께 안내 (if (biz!=="corp" || true))
+  if(biz!=="corp" || true){
+    const vatDue = addDays(lastDayOfMonth(close), 25);
+    items.push({ date: vatDue, key:"부가가치세 확정신고·납부 (부가세 마무리 신고)",
+      desc:"폐업일이 속한 달의 말일부터 25일 이내에 신고·납부합니다(대표기준). 재고가 남아 있으면 ‘간주공급’(남은 물건을 자신이 가져간 것으로 보고 세금을 계산) 등을 따로 살펴봐야 할 수 있습니다.",
+      where:"국세청 홈택스 · 관할 세무서", note:"확인 필요" });
+  }
+
+  // 3. 4대보험 상실·탈퇴 신고 — 사유발생일(폐업일)로부터 14일 이내
+  items.push({ date: addDays(close,14), key:"4대보험 상실·탈퇴 신고 (국민연금·건강·고용·산재 보험 정리)",
+    desc:"사업장 탈퇴와 가입자 상실을 신고합니다. 기한은 보험과 신고 종류에 따라 다릅니다(폐업일부터 14일 이내인 것, 다음 달 15일까지인 것 등). 여기서는 가장 이른 14일로 표시했습니다. 각 공단에서 확인하세요.",
+    where:"4대사회보험 정보연계센터 · 각 공단", note:"확인 필요" });
+
+  // 4. 근로자 있을 때: 임금·퇴직금 정산 14일 이내, 해고예고 30일 전
+  if(conds.has("staff")){
+    items.push({ date: addDays(close,14), key:"임금·퇴직금 정산 지급",
+      desc:"근로관계가 끝난 날부터 14일 이내에 임금·퇴직금 등을 정산해 지급합니다(대표기준). 늦으면 지연이자가 붙을 수 있습니다.",
+      where:"사업주 → 근로자 · 근로기준법", note:"" });
+    items.push({ date: addDays(close,-30), key:"해고예고 통보 (30일 전)",
+      desc:"경영 사정으로 직원을 해고할 경우, 30일 전에 미리 알리거나 30일분 통상임금(해고예고수당)을 지급합니다(대표기준, 예외 있음).",
+      where:"사업주 → 근로자", note:"사전" });
+  }
+
+  // 5. 종합소득세 — 다음 해 5월 (원본과 동일: 폐업연도 + 1년 5월 31일)
+  items.push({ date: new Date(close.getFullYear()+1, 4, 31), key:"종합소득세 확정신고 (한 해 소득 세금 신고)",
+    desc:"폐업한 해의 소득은 다음 해 5월 1일부터 5월 31일까지 신고·납부합니다(대표기준). 성실신고 대상 등은 기한이 다를 수 있습니다.",
+    where:"국세청 홈택스 · 관할 세무서", note:"연 1회" });
+
+  // 6. 지방세(사업소분 주민세 등) — 확인 필요
+  items.push({ date: addDays(close,14), key:"지방세 정리 (사업소분 주민세 등)",
+    desc:"사업소분 주민세(사업장을 둔 지자체에 내는 지방세)·자동차세 등을 정리합니다. 부과 기준과 기한은 관할 시·군·구마다 다를 수 있습니다.",
+    where:"관할 시·군·구청 · 위택스", note:"확인 필요", cond:true });
+
+  // 조건부: 보증금 미반환 → 임차권등기명령
+  if(conds.has("deposit")){
+    items.push({ date: close, pri:-1, key:"임차권등기명령 — 폐업신고·이사보다 먼저 (보증금을 못 받을 때)",
+      desc:"임대차가 끝났는데 보증금을 돌려받지 못했다면 임차권등기명령(가게를 비운 뒤에도 보증금에 대한 권리를 지키는 법원 신청)을 먼저 신청하세요. 등기부에 올라간 것을 확인하기 전에 사업자등록을 폐업하거나 가게를 비우면 보증금 보호(대항력·우선변제권)를 잃을 수 있습니다. 신청은 임대차가 끝난 뒤에 할 수 있고 등기까지 시간이 걸립니다. 꼭 법률 상담으로 확인하세요(조건부).",
+      where:"관할 법원 · 대한법률구조공단", note:"조건부", cond:true });
+  }
+  // 조건부: 정책자금/대출 → 상환·유예 상담
+  if(conds.has("loan")){
+    items.push({ date: close, key:"정책자금·대출 상환·조정 상담 (해당 시)",
+      desc:"보증기관·금융기관에 폐업 사실을 알리고 상환 유예·채무 조정을 상담하세요. 새출발기금 등 지원제도와의 연결은 변동 정보이므로 확인이 필요합니다.",
+      where:"보증기관·금융기관 · 관련 지원기관", note:"확인 필요", cond:true });
+  }
+
+  items.sort((a,b)=> (a.date-b.date)||((a.pri||0)-(b.pri||0)));
+
+  function status(d){
+    const dd=diffDays(today,d);
+    if(dd<0) return {cls:"past", tag:"지남", ddtxt:`D+${-dd}`, ddcls:"past"};
+    if(dd===0) return {cls:"soon", tag:"오늘", ddtxt:"D-DAY", ddcls:"soon"};
+    if(dd<=7) return {cls:"soon", tag:"임박", ddtxt:`D-${dd}`, ddcls:"soon"};
+    if(dd<=30) return {cls:"warn", tag:"주의", ddtxt:`D-${dd}`, ddcls:"warn"};
+    return {cls:"", tag:"여유", ddtxt:`D-${dd}`, ddcls:"ok"};
+  }
+
+  const soonCnt=items.filter(it=>status(it.date).ddcls==="soon").length;
+  const totalCnt=items.length;
+  const ddToClose=diffDays(today,close);
+  const closeTxt = ddToClose>0?`D-${ddToClose}` : ddToClose===0?"오늘":`D+${-ddToClose}`;
+  const condTxt = conds.size ? [...conds].map(k=>COND_LABEL[k]).join(", ") : "없음";
+  const todayTxt = fmt(today);
+  const omitted=[];
+  if(!conds.has("staff")) omitted.push("직원(근로자) 관련 — 임금·퇴직금 정산, 해고예고 통보");
+  if(!conds.has("deposit")) omitted.push("보증금 미반환 시 — 임차권등기명령 검토");
+  if(!conds.has("loan")) omitted.push("정책자금·대출 시 — 상환·조정 상담");
+
+  const rows=items.map((it,i)=>{
+    const s=status(it.date);
+    const note=it.note?esc(it.note):"—";
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${fmt(it.date)}</td>
+      <td><span class="st ${s.ddcls}">${s.ddtxt} · ${s.tag}</span></td>
+      <td><b>${esc(it.key)}</b><div style="margin-top:4px;color:var(--sub);font-weight:400">${esc(it.desc)}</div></td>
+      <td>${esc(it.where)}</td>
+      <td>${note}</td>
+    </tr>`;
+  }).join("");
+
+  const checks=items.map(it=>{
+    const s=status(it.date);
+    return `<tr>
+      <td><span class="chkbox" aria-hidden="true"></span></td>
+      <td><b>${esc(it.key)}</b></td>
+      <td>${fmt(it.date)} <span class="st ${s.ddcls}">${s.ddtxt}</span></td>
+      <td>${esc(it.where)}</td>
+    </tr>`;
+  }).join("");
+
+  const omitHtml = omitted.length ? `
+    <h3>03 이번 안내에 넣지 않은 항목</h3>
+    <div class="omit">추가 상황에서 고르지 않아 일정표에 넣지 않았습니다. 해당하면 1단계에서 고른 뒤 다시 「일정표 만들기」를 누르세요.
+      <ul style="margin:8px 0 0;padding-left:18px">${omitted.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    </div>` : `
+    <h3>03 추가 상황</h3>
+    <div class="omit">선택하신 추가 상황(직원, 보증금, 정책자금·대출)을 모두 일정에 반영했습니다.</div>`;
+
+  const plain =
+    `[폐업 D-day 관리 봇 · 개인별 행정 일정]\n`+
+    `폐업(예정)일: ${fmt(close)} (오늘 기준 ${closeTxt})\n`+
+    `사업자 유형: ${ {personal:"개인(일반)",simple:"개인(간이)",corp:"법인"}[biz] }\n`+
+    (conds.size?`추가 상황: ${[...conds].map(k=>COND_LABEL[k]).join(", ")}\n`:``)+
+    `\n■ 역산 일정 (날짜순)\n`+
+    items.map(it=>{const s=status(it.date);
+      return `- [${s.ddtxt}] ${it.key}\n    기한: ${fmt(it.date)} / 처리처: ${it.where}\n    ${it.desc}`; }).join("\n")+
+    `\n\n※ 위 기한은 일반 대표기준(고정정보)이며, 시행 시점·개별 상황·지자체에 따라 달라질 수 있습니다. 확인 필요\n`+
+    `※ 과태료·지원제도 금액 등 변동정보는 반드시 관할 세무서·공단·지자체에서 최종 확인하세요.\n`+
+    `※ 커리어포레스트 · 폐업 D-day 관리 봇(시험판) · 외부 호출 없음 · 실명·연락처 입력 없음.`;
+
+  $("#result").innerHTML = `
+    <div class="actionrow no-print">
+      <button type="button" class="btn2 main" id="printBtn">인쇄하기</button>
+      <button type="button" class="btn2" id="copyAll">일정 전체 복사</button>
+      <button type="button" class="btn2" id="dlBtn">텍스트로 저장</button>
+    </div>
+    <div class="paper" id="paper">
+      <div class="doc-org">커리어포레스트</div>
+      <h2>폐업 행정 일정 안내</h2>
+      <div class="doc-gold"></div>
+      <p class="doc-sub">상담·준비용 참고 자료이며 법률·세무 자문이 아닙니다. 규칙 기반 데모 · 일반 대표기준</p>
+      <div class="tablewrap"><table class="doc-meta">
+        <tr><th>문서 번호</th><td>커리어숲-폐업일정-참고</td><th>작성일</th><td>${esc(todayTxt)}</td></tr>
+        <tr><th>적용 기준</th><td colspan="3">일반 대표기준. 법령·시행 시점·개별 상황에 따라 달라질 수 있습니다. 확인 필요.</td></tr>
+        <tr><th>성명 (수기)</th><td class="blank"></td><th>연락처 (수기)</th><td class="blank"></td></tr>
+        <tr><th>폐업(예정)일</th><td>${esc(fmt(close))}</td><th>오늘 기준</th><td>${esc(closeTxt)}</td></tr>
+        <tr><th>사업자 유형</th><td>${esc(BIZ_LABEL[biz])}</td><th>추가 상황</th><td>${esc(condTxt)}</td></tr>
+      </table></div>
+      <div class="sumrow">
+        <div><b>${esc(closeTxt)}</b><span>폐업(예정)일까지</span></div>
+        <div><b>${totalCnt}</b><span>챙길 행정 항목</span></div>
+        <div><b>${soonCnt}</b><span>7일 안 임박</span></div>
+      </div>
+      <h3>01 날짜순 행정 일정</h3>
+      <div class="tablewrap"><table class="sched">
+        <thead><tr><th>순</th><th>기한</th><th>남은 날</th><th>할 일</th><th>어디서</th><th>비고</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <h3>02 확인 체크리스트</h3>
+      <div class="tablewrap"><table class="check">
+        <thead><tr><th>확인</th><th>항목</th><th>기한</th><th>처리처</th></tr></thead>
+        <tbody>${checks}</tbody>
+      </table></div>
+      ${omitHtml}
+      <h3>04 기한을 보는 원칙</h3>
+      <div class="signal">
+        <div class="sig g"><div><b>안전</b> — 규칙 기반으로 기한을 날짜순으로 정리했습니다. 계산은 이 브라우저 안에서만 이루어지며 입력값은 저장·전송되지 않습니다.</div></div>
+        <div class="sig y"><div><b>주의</b> — 법정 기한·과태료·지원제도는 해마다 달라질 수 있습니다. 표기는 대표기준이며 관할 기관 확인이 필요합니다.</div></div>
+        <div class="sig r"><div><b>검증</b> — 개별 세액·과태료 등 금액은 지어내지 않았습니다. 각 기관 안내로 확인하세요. 재고가 남거나 간주공급이 의심되면 세무 상담을 권합니다.</div></div>
+      </div>
+      <h3>05 준비할 때 도움이 되는 점</h3>
+      <div class="glist">
+        <div class="gitem">기한을 지키면 <b>가산세·과태료 위험을 줄일 수 있습니다</b> (부가세·4대보험·지방세 연체 방지). 절감 금액은 개별 상황에 따라 다르므로 확인이 필요합니다.</div>
+        <div class="gitem">부가세·종합소득세 신고를 한 번에 정리하면 <b>세무 대행 비용과 반복 방문</b>을 줄일 수 있습니다.</div>
+        <div class="gitem">희망리턴패키지(사업 정리·재취업)·새출발기금·노란우산공제 등 <b>지원제도와 연결</b>하면 정리·재기 비용을 덜 수 있습니다. 제도·요건은 변동 정보이므로 확인이 필요합니다.</div>
+      </div>
+      <div class="notice"><b>중요</b> — 본 결과는 상담·준비를 돕는 <b>참고 자료</b>이며 법률·세무 자문이 아닙니다.
+        실제 신고·납부·법적 절차 전에는 반드시 <b>관할 세무서·4대보험 공단·지자체·법원</b> 등에서 최종 확인하시기 바랍니다.
+        모든 계산은 이 브라우저 안에서만 수행되며 입력값은 저장·전송되지 않습니다.</div>
+    </div>
+  `;
+
+  $("#copyAll").onclick=(e)=>copyText(plain, e.currentTarget, "일정 전체 복사");
+  $("#dlBtn").onclick=()=>downloadText(plain, `폐업Dday_일정_${val}.txt`);
+  $("#printBtn").onclick=()=>window.print();
+  built=true;
+  updateStepStatus();
+  goStep(2);
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function copyText(text,btn,restore){
+  const done=()=>{ btn.textContent="복사됨"; setTimeout(()=>btn.textContent=restore,1200); };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fb(text,done)); }
+  else fb(text,done);
+}
+function fb(text,done){ const ta=document.createElement("textarea"); ta.value=text;
+  ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select();
+  try{document.execCommand("copy");done();}catch(e){} document.body.removeChild(ta); }
+function downloadText(text,filename){ const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),1500); }
+
+function setChip(k,on){
+  const ch=$(`#conds .chip[data-k="${k}"]`);
+  if(!ch) return;
+  ch.classList.toggle("on",on);
+  ch.setAttribute("aria-pressed",on?"true":"false");
+  on?conds.add(k):conds.delete(k);
+}
+
+function fillDemoExample(){
+  $("#closeDate").value="2026-12-20";
+  $("#bizType").value="personal";
+  setChip("staff",true);
+  setChip("deposit",true);
+  setChip("loan",true);
+  $("#demoNote").hidden=false;
+  updateStepStatus();
+  build();
+}
+
+function clearInputs(){
+  $("#closeDate").value="";
+  $("#bizType").value="personal";
+  setChip("staff",false);
+  setChip("deposit",false);
+  setChip("loan",false);
+  $("#demoNote").hidden=true;
+  built=false;
+  $("#result").innerHTML=`<div class="empty">아직 일정표가 없습니다. 1단계에서 폐업(예정)일을 넣고 <b>「일정표 만들기」</b>를 누르세요.</div>`;
+  updateStepStatus();
+  goStep(1);
+}
+
+$("#run").onclick = build;
+$("#demoFill").onclick = fillDemoExample;
+$("#clearInputs").onclick = clearInputs;
+updateStepStatus();
+</script>
+</body>
+</html>

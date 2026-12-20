@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출석·즉석 퀴즈 | 커리어포레스트</title>
+<meta name="description" content="강의 시작 때 이름을 쓰고 3문제를 풀어 출석을 확인하는 수업 도구예요. 강사는 우리 수업 문제로 바꾼 링크를 만들 수 있어요. 이름은 저장하지 않아요.">
+<style>
+:root{--forest:#2D5A3D;--forest2:#2F6B45;--gold:#C9A84C;--goldink:#7A5A12;--cream:#F5F0E8;--cream2:#EDE7DA;--line:#E2D8C3;--ink:#2C2C2C;--sub:#55554F;--white:#fff;--danger:#9E2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--forest)}
+.lead{margin:0 0 14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--forest2);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--forest)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.privacy{background:#fff;border-left:5px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="../index.html#tools">← 도구 모음으로</a></nav>
+<main class="wrap">
+
+<h1>출석·즉석 퀴즈</h1>
+<p class="lead">강의 시작할 때 휴대폰으로 열어 이름을 쓰고 퀴즈 3문제를 풀어요. 마지막 화면을 강사에게 보여 주면 출석이 확인돼요.</p>
+
+<section id="s-start" class="card">
+  <span class="badge" id="today"></span>
+  <label for="nm">이름 또는 별명</label>
+  <input id="nm" maxlength="20" autocomplete="off" placeholder="예: 길동">
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn full" id="go">출석하고 퀴즈 시작</button>
+  <div class="privacy">이름은 이 화면에만 보이고 어디에도 저장하거나 보내지 않아요. 창을 닫으면 사라져요.</div>
+</section>
+
+<section id="s-quiz" class="card" hidden>
+  <p class="note" id="qpos" aria-live="polite"></p>
+  <h2 id="qtext" style="font-size:21px;margin:4px 0 12px"></h2>
+  <div id="opts" class="row" style="flex-direction:column" role="group" aria-label="보기"></div>
+  <div id="fb" aria-live="polite" style="margin-top:12px"></div>
+  <button class="btn full" id="next" hidden style="margin-top:12px">다음</button>
+</section>
+
+<section id="s-done" class="card" hidden>
+  <div style="text-align:center">
+    <span class="badge">출석 확인 화면</span>
+    <p id="dname" style="font-size:30px;font-weight:900;margin:10px 0 0;color:var(--forest)"></p>
+    <p id="dtime" class="note" style="margin:2px 0 10px"></p>
+    <p style="font-size:20px;margin:0">퀴즈 <b id="dscore"></b></p>
+    <p class="note">이 화면을 강사에게 보여 주세요.</p>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn line" id="again">다시 풀기</button><button class="btn warn" id="wipe">이름·결과 지우기</button></div>
+</section>
+
+<details class="card" id="teacher">
+  <summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">강사용: 우리 수업 문제로 바꾸기</summary>
+  <p class="note">한 줄에 한 문제씩 적어요. 모양: <b>문제 | 보기1 ; 보기2 ; 보기3 ; 보기4 | 정답 번호 | 해설(없어도 돼요)</b></p>
+  <label for="src" class="sr">문제 입력</label>
+  <textarea id="src" rows="7"></textarea>
+  <p class="err" id="terr" role="alert"></p>
+  <div class="row"><button class="btn" id="mk">수업용 링크 만들기</button><button class="btn line" id="reset">기본 문제로</button></div>
+  <div id="linkbox" hidden style="margin-top:10px">
+    <label for="link">이 링크를 수강생에게 보내세요</label>
+    <input id="link" readonly>
+    <div class="row" style="margin-top:8px"><button class="btn line" id="cp">링크 복사</button><a class="btn line" href="../qr-generator.html" target="_blank" rel="noopener">QR코드 만들기</a></div>
+    <p class="note">문제는 링크 주소 안에 들어 있어서, 서버에 저장되지 않아요. 정답도 링크 안에 들어 있으니 시험용으로는 쓰지 마세요.</p>
+  </div>
+</details>
+
+</main>
+<script>
+
+const DEFAULT=[
+ {q:"인터넷 주소 앞에 붙어, 주고받는 내용을 암호로 바꿔 지켜 주는 방식은?",o:["HTTP","FTP","HTTPS","SMTP"],a:2,e:"HTTPS의 S는 Secure(안전)예요. 주소창 자물쇠 표시와 함께 확인해 보세요."},
+ {q:"컴퓨터의 두뇌 역할을 하며 계산과 처리를 맡는 장치는?",o:["RAM (메모리)","CPU (중앙처리장치)","SSD (저장장치)","모니터"],a:1,e:"CPU가 계산을 하고, RAM은 잠깐 기억하고, SSD는 오래 보관해요."},
+ {q:"ChatGPT의 'G'는 무엇의 약자일까요?",o:["Generative (생성형)","Global (전 세계)","General (일반)","Google (구글)"],a:0,e:"GPT는 Generative Pre-trained Transformer의 약자예요. 글을 '만들어 내는' AI라는 뜻이에요."}
+];
+const $=id=>document.getElementById(id);
+let Q=DEFAULT, i=0, score=0, who="";
+function b64e(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
+function valid(arr){return Array.isArray(arr)&&arr.length>0&&arr.length<=20&&arr.every(x=>x&&typeof x.q==='string'&&Array.isArray(x.o)&&x.o.length>=2&&x.o.length<=6&&x.o.every(o=>typeof o==='string')&&Number.isInteger(x.a)&&x.a>=0&&x.a<x.o.length);}
+(function fromHash(){
+  const m=location.hash.match(/q=([A-Za-z0-9_-]+)/);
+  if(!m) return;
+  try{const arr=JSON.parse(b64d(m[1])); if(valid(arr)){Q=arr.map(x=>({q:x.q.slice(0,200),o:x.o.map(o=>o.slice(0,80)),a:x.a,e:String(x.e||'').slice(0,300)}));}}catch(e){}
+})();
+function toText(arr){return arr.map(x=>[x.q,x.o.join(' ; '),x.a+1,x.e||''].join(' | ')).join('\n');}
+$('src').value=toText(Q);
+const d=new Date();
+$('today').textContent=d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})+' · 문제 '+Q.length+'개';
+function show(id){['s-start','s-quiz','s-done'].forEach(s=>$(s).hidden=(s!==id));}
+$('go').onclick=()=>{const v=$('nm').value.trim(); if(!v){$('err').textContent='이름이나 별명을 적어 주세요.';$('nm').focus();return;} $('err').textContent=''; who=v; i=0; score=0; show('s-quiz'); render();};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click();});
+function render(){
+  const x=Q[i]; $('qpos').textContent=(i+1)+' / '+Q.length; $('qtext').textContent=x.q;
+  const box=$('opts'); box.innerHTML=''; $('fb').innerHTML=''; $('next').hidden=true;
+  x.o.forEach((o,k)=>{const b=document.createElement('button'); b.className='btn line full'; b.style.justifyContent='flex-start'; b.textContent=(k+1)+'. '+o; b.onclick=()=>pick(k,b); box.appendChild(b);});
+  $('qtext').setAttribute('tabindex','-1'); $('qtext').focus();
+}
+function pick(k,b){
+  const x=Q[i]; const ok=k===x.a; if(ok)score++;
+  [...$('opts').children].forEach((el,n)=>{el.disabled=true; if(n===x.a){el.style.background='#E7EFE8';el.style.borderColor='#2D5A3D';} if(n===k&&!ok){el.style.borderColor='#9E2A22';el.style.color='#9E2A22';}});
+  const p=document.createElement('p'); p.style.margin='0'; p.style.fontWeight='800'; p.style.color=ok?'#2D5A3D':'#9E2A22';
+  p.textContent=ok?'맞았어요!':'정답은 '+(x.a+1)+'번이에요.'; $('fb').appendChild(p);
+  if(x.e){const e=document.createElement('p'); e.className='note'; e.style.margin='4px 0 0'; e.textContent=x.e; $('fb').appendChild(e);}
+  $('next').hidden=false; $('next').textContent=(i<Q.length-1)?'다음 문제':'결과 보기'; $('next').focus();
+}
+$('next').onclick=()=>{ if(i<Q.length-1){i++;render();} else done(); };
+function done(){
+  show('s-done'); $('dname').textContent=who;
+  $('dtime').textContent=new Date().toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  $('dscore').textContent=Q.length+'문제 중 '+score+'개 정답';
+}
+$('again').onclick=()=>{i=0;score=0;show('s-quiz');render();};
+$('wipe').onclick=()=>{who='';i=0;score=0;$('nm').value='';$('dname').textContent='';$('dscore').textContent='';show('s-start');$('nm').focus();};
+function parse(txt){
+  const out=[]; const lines=txt.split('\n').map(l=>l.trim()).filter(Boolean);
+  for(let n=0;n<lines.length;n++){
+    const p=lines[n].split('|').map(s=>s.trim());
+    if(p.length<3) throw new Error((n+1)+'번째 줄: | 로 나눈 칸이 3개 이상이어야 해요.');
+    const o=p[1].split(';').map(s=>s.trim()).filter(Boolean);
+    const a=parseInt(p[2],10)-1;
+    if(o.length<2) throw new Error((n+1)+'번째 줄: 보기를 ; 로 나눠 2개 이상 적어 주세요.');
+    if(!(a>=0&&a<o.length)) throw new Error((n+1)+'번째 줄: 정답 번호가 보기 수와 맞지 않아요.');
+    out.push({q:p[0],o,a,e:p.slice(3).join(' | ')});
+  }
+  if(!out.length) throw new Error('문제를 한 줄 이상 적어 주세요.');
+  if(out.length>20) throw new Error('문제는 20개까지 넣을 수 있어요.');
+  return out;
+}
+$('mk').onclick=()=>{
+  try{const arr=parse($('src').value); $('terr').textContent='';
+    const url=location.href.split('#')[0]+'#q='+b64e(JSON.stringify(arr));
+    $('link').value=url; $('linkbox').hidden=false; Q=arr; $('today').textContent=$('today').textContent.replace(/문제 \d+개/,'문제 '+Q.length+'개');
+  }catch(e){$('terr').textContent=e.message;}
+};
+$('reset').onclick=()=>{Q=DEFAULT;$('src').value=toText(Q);$('linkbox').hidden=true;$('terr').textContent='';history.replaceState(null,'',location.pathname);};
+$('cp').onclick=async()=>{const t=$('link'); t.select(); let ok=false; try{await navigator.clipboard.writeText(t.value);ok=true;}catch(e){try{ok=document.execCommand('copy');}catch(_){}} $('cp').textContent=ok?'복사했어요':'길게 눌러 복사하세요'; setTimeout(()=>$('cp').textContent='링크 복사',2500);};
+
+</script>
+</body>
+</html>

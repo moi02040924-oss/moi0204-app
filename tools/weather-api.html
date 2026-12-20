@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>날씨 API 체험 | 커리어포레스트</title>
+<meta name="description" content="도시를 누르면 무료 날씨 API에 요청해 지금 날씨를 보여 주는 바이브코딩 실습 예시예요.">
+<style>
+:root{--forest:#2D5A3D;--forest2:#2F6B45;--gold:#C9A84C;--goldink:#7A5A12;--cream:#F5F0E8;--cream2:#EDE7DA;--line:#E2D8C3;--ink:#2C2C2C;--sub:#55554F;--white:#fff;--danger:#9E2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--forest)}
+.lead{margin:0 0 14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--forest2);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--forest)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.privacy{background:#fff;border-left:5px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="../index.html#tools">← 도구 모음으로</a></nav>
+<main class="wrap">
+
+<h1>날씨 API 체험</h1>
+<p class="lead">API는 다른 회사의 정보를 받아 오는 '주문 창구'예요. 도시를 누르면 무료 날씨 서비스에 주문을 넣고, 받은 답을 화면에 보여 줘요.</p>
+<section class="card"><h2 style="margin:0 0 8px;font-size:19px">① 도시 고르기</h2><div class="row" id="cities"></div></section>
+<section class="card" id="rc" hidden aria-live="polite"><h2 id="cn" style="margin:0 0 8px;font-size:19px"></h2><div id="res"></div>
+<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;min-height:44px">③ 실제로 보낸 주문서(주소) 보기</summary><code id="url" style="display:block;word-break:break-all;font-size:13px;background:var(--cream);padding:10px;border-radius:8px"></code></details></section>
+<p class="note">날씨 정보: Open-Meteo(무료 날씨 API). 이 페이지는 고른 도시의 좌표만 보내고, 내 위치나 개인정보는 보내지 않아요.</p>
+
+</main>
+<script>
+
+const C=[{n:"서울",la:37.57,lo:126.98},{n:"수원",la:37.26,lo:127.03},{n:"화성(동탄)",la:37.20,lo:127.07},{n:"오산",la:37.15,lo:127.07},{n:"평택",la:36.99,lo:127.09},{n:"청양",la:36.46,lo:126.80},{n:"홍성",la:36.60,lo:126.66},{n:"부산",la:35.18,lo:129.08},{n:"제주",la:33.50,lo:126.53}];
+const $=id=>document.getElementById(id);
+function w(c){if(c===0)return"맑음";if(c<=2)return"대체로 맑음";if(c===3)return"흐림";if(c===45||c===48)return"안개";if(c>=51&&c<=57)return"이슬비";if(c>=61&&c<=67)return"비";if(c>=71&&c<=77)return"눈";if(c>=80&&c<=82)return"소나기";if(c>=95)return"뇌우";return"알 수 없음";}
+function msg(t){$('res').innerHTML='';const p=document.createElement('p');p.textContent=t;$('res').appendChild(p);}
+C.forEach(c=>{const b=document.createElement('button');b.className='btn line';b.textContent=c.n;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{document.querySelectorAll('#cities .btn').forEach(x=>{x.setAttribute('aria-pressed','false');x.style.background='#fff';x.style.color='';});b.setAttribute('aria-pressed','true');b.style.background='#2D5A3D';b.style.color='#fff';go(c);};$('cities').appendChild(b);});
+async function go(c){
+  $('rc').hidden=false; $('cn').textContent='② '+c.n+' 지금 날씨'; msg('날씨 서비스에 물어보는 중이에요…');
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+c.la+'&longitude='+c.lo+'&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&timezone=Asia%2FSeoul';
+  $('url').textContent=url;
+  const ctl=new AbortController(); const tid=setTimeout(()=>ctl.abort(),8000);
+  try{const r=await fetch(url,{signal:ctl.signal}); if(!r.ok) throw new Error('http'); const j=await r.json(); const k=j.current;
+    $('res').innerHTML=''; const big=document.createElement('p'); big.style.cssText='font-size:44px;font-weight:900;margin:0;color:#2D5A3D'; big.textContent=Math.round(k.temperature_2m)+'°C';
+    const d=document.createElement('p'); d.style.cssText='font-size:20px;font-weight:800;margin:0'; d.textContent=w(k.weather_code);
+    const m=document.createElement('p'); m.className='note'; m.textContent='습도 '+k.relative_humidity_2m+'% · 바람 '+k.wind_speed_10m+' km/h · 기준 시각 '+String(k.time||'').replace('T',' ');
+    $('res').append(big,d,m);
+  }catch(e){msg(e.name==='AbortError'?'답이 늦어지고 있어요. 잠시 뒤 다시 눌러 주세요.':'날씨를 받아 오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');}
+  finally{clearTimeout(tid);}
+}
+
+</script>
+</body>
+</html>
