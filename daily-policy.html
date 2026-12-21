@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>오늘의 정책 | 커리어포레스트 AI커리어숲 데일리</title>
+<meta property="og:site_name" content="커리어포레스트"/>
+<meta property="og:url" content="https://www.careerforest.co.kr/daily-policy.html"/>
+<meta property="og:image" content="https://www.careerforest.co.kr/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://www.careerforest.co.kr/daily-policy.html"/>
 <meta name="description" content="소상공인·자영업자를 위한 매일 아침 정책 브리핑. 전국·서울·경기·인천 14개 공식 사이트에서 큐레이션.">
 <meta property="og:title" content="오늘의 정책 | 커리어포레스트">
 <meta property="og:description" content="매일 아침 5분, 소상공인 지원사업의 새 소식을 편집국이 정리해드립니다.">
@@ -642,6 +647,9 @@ body {
 
 .subscribe-form button:hover { background: var(--amber-soft); }
 .subscribe-form button:active { transform: scale(0.98); }
+.subscribe-btn { display:inline-block; padding:14px 22px; border-radius:6px; background:var(--amber); color:var(--ink); font-weight:700; text-decoration:none; text-align:center; }
+.subscribe-btn:hover { background: var(--amber-soft); }
+.subscribe-btn-line { background:transparent; color:#F9F6F0; border:1px solid rgba(249,246,240,0.45); }
 
 .subscribe-note {
   margin-top: 16px;
@@ -770,9 +778,9 @@ footer {
 </header>
 
 <div class="date-strip" id="dateStrip">
-  <span id="todayDate">2026년 4월 21일 화요일</span>
+  <span>정리한 날 <span id="todayDate">-</span></span>
   <span class="sep">·</span>
-  <span>VOL. <span id="issueNumber">001</span></span>
+  <span>VOL. <span id="issueNumber">-</span></span>
   <span class="sep">·</span>
   <span>AI커리어숲 데일리</span>
 </div>
@@ -784,12 +792,12 @@ footer {
     <em>도착한 소식</em>
   </h1>
   <p class="hero-summary" id="heroSummary">
-    전국·서울·경기·인천 14개 공식 사이트에서 오늘 올라온 소상공인 지원사업을 센쿠 편집국이 직접 읽고 골라냈습니다.
-    신청 마감 임박 건부터 중장기 정책까지, 사장님께 꼭 필요한 것만 정리했어요.
+    전국·서울·경기·인천 14개 공식 사이트에 올라온 소상공인 지원사업을 커리어셀파가 직접 읽고 골라 정리합니다.
+    신청 기간이 끝난 소식은 보이지 않게 했어요.
   </p>
   <div class="hero-meta">
     <div class="hero-meta-item"><span class="hero-meta-dot"></span><span id="itemCount">5건 선별</span></div>
-    <div class="hero-meta-item"><span class="hero-meta-dot"></span><span>매일 오전 7시 업데이트</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-dot"></span><span>공식 공고 링크 함께 안내</span></div>
     <div class="hero-meta-item"><span class="hero-meta-dot"></span><span>by 커리어셀파</span></div>
   </div>
 </section>
@@ -853,17 +861,17 @@ footer {
 
 <section class="subscribe" id="subscribe">
   <div class="subscribe-inner">
-    <div class="subscribe-kicker">DAILY NEWSLETTER</div>
-    <h2 class="subscribe-title">매일 아침 7시,<br>사장님의 받은편지함으로</h2>
+    <div class="subscribe-kicker">ASK CAREERFOREST</div>
+    <h2 class="subscribe-title">내게 맞는 지원사업,<br>카카오톡으로 물어보세요</h2>
     <p class="subscribe-desc">
-      정책 공고를 직접 찾아다니지 않으셔도 됩니다. 센쿠 편집국이 전국·서울·경기·인천 14곳에서
-      매일 아침 주요 소식을 정리해서 보내드려요. 광고 없음, 언제든 구독 취소.
+      공고가 너무 많아 어디서부터 봐야 할지 모르겠다면 커리어포레스트 카카오톡 채널로 편하게 물어보세요.
+      첫 상담은 무료예요.
     </p>
-    <form class="subscribe-form" id="subscribeForm" onsubmit="handleSubscribe(event)">
-      <input type="email" placeholder="이메일 주소" required>
-      <button type="submit">구독하기</button>
-    </form>
-    <p class="subscribe-note">개인정보는 뉴스레터 발송 목적으로만 사용됩니다 · info@careerforest.co.kr</p>
+    <div class="subscribe-form">
+      <a class="subscribe-btn" href="https://pf.kakao.com/_EJNlX" target="_blank" rel="noopener">카카오톡 채널로 묻기</a>
+      <a class="subscribe-btn subscribe-btn-line" href="tel:031-8043-8783">031-8043-8783 전화하기</a>
+    </div>
+    <p class="subscribe-note"><a href="privacy.html" style="color:inherit">개인정보 처리방침</a> · info@careerforest.co.kr</p>
   </div>
 </section>
 
@@ -895,7 +903,7 @@ footer {
   </div>
   <div class="footer-bottom">
     <span>© 2026 커리어포레스트 · 임금희(커리어셀파)</span>
-    <span>Edited by 센쿠 · Powered by 🌲</span>
+    <span>Edited by 커리어셀파 · Powered by 🌲</span>
   </div>
 </footer>
 
@@ -913,15 +921,15 @@ function formatKoreanDate(date) {
 }
 
 const today = new Date();
-document.getElementById('todayDate').textContent = formatKoreanDate(today);
-
-const epochStart = new Date('2026-01-01');
-const daysSince = Math.floor((today - epochStart) / (1000 * 60 * 60 * 24)) + 1;
-document.getElementById('issueNumber').textContent = String(daysSince).padStart(3, '0');
+// 날짜와 호수는 오늘 날짜가 아니라 데이터를 정리한 날을 보여 줍니다.
+function showIssueInfo(data) {
+  if (data && data.date) document.getElementById('todayDate').textContent = formatKoreanDate(new Date(data.date + 'T00:00:00'));
+  if (data && data.issueNumber) document.getElementById('issueNumber').textContent = String(data.issueNumber).padStart(3, '0');
+}
 
 // ============ Fallback 샘플 데이터 (지역 다양화) ============
 const SAMPLE_DATA = {
-  date: today.toISOString().split('T')[0],
+  date: '2026-04-21', // 예시 자료를 정리한 날(오래된 자료라 화면에는 숨겨짐)
   summary: "오늘은 전국 단위 경영안정바우처와 함께 서울 업종닥터, 경기 연대상권, 인천 밸류업 특별보증 등 지역 맞춤 소식이 있습니다.",
   items: [
     {
@@ -1002,15 +1010,14 @@ const SAMPLE_DATA = {
 
 // ============ 데이터 로드 ============
 async function loadData() {
-  try {
-    const res = await fetch('data/daily-policy.json?t=' + Date.now());
-    if (!res.ok) throw new Error('no data');
-    const data = await res.json();
-    return data;
-  } catch (e) {
-    console.log('Using sample data (data/daily-policy.json not found yet)');
-    return SAMPLE_DATA;
+  for (const path of ['data/daily-policy.json', 'daily-policy.json']) {
+    try {
+      const res = await fetch(path + '?t=' + Date.now());
+      if (!res.ok) continue;
+      return await res.json();
+    } catch (e) { /* 다음 경로 시도 */ }
   }
+  return SAMPLE_DATA;
 }
 
 // ============ 필터 상태 ============
@@ -1021,7 +1028,8 @@ let activeCategory = 'all';
 // ============ 카드 렌더링 ============
 function renderCards() {
   const grid = document.getElementById('policiesGrid');
-  let filtered = currentData.items;
+  // 신청 기간이 지난 공고, 정리한 지 60일이 넘은 자료는 보여 주지 않습니다.
+  let filtered = openItems(currentData);
 
   if (activeRegion !== 'all') {
     filtered = filtered.filter(it => it.region === activeRegion);
@@ -1031,10 +1039,16 @@ function renderCards() {
   }
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
+    const anyOpen = openItems(currentData).length > 0;
+    grid.innerHTML = anyOpen ? `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>선택하신 조건에 맞는 정책이 없습니다</h3>
-        <p>필터를 조정해보시거나 내일 다시 방문해주세요 🌲</p>
+        <h3>선택하신 조건에 맞는 정책이 없어요</h3>
+        <p>지역이나 분야를 바꿔 보세요.</p>
+      </div>
+    ` : `
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        <h3>지금 신청할 수 있는 소식을 새로 정리하고 있어요</h3>
+        <p>새해 지원사업 공고가 나오면 이곳에 다시 정리해 둘게요. 급한 내용은 <a href="https://pf.kakao.com/_EJNlX" target="_blank" rel="noopener">카카오톡 채널</a>로 물어보세요.</p>
       </div>
     `;
     document.getElementById('itemCount').textContent = '0건 선별';
@@ -1047,7 +1061,7 @@ function renderCards() {
     const isFeatured = item.featured && activeRegion === 'all' && activeCategory === 'all';
     const daysLeft = daysUntil(item.deadline);
     const urgentClass = daysLeft <= 14 ? 'urgent' : '';
-    const deadlineText = daysLeft > 0 ? `${formatDate(item.deadline)} · D-${daysLeft}` : '마감 임박';
+    const deadlineText = !item.deadline ? '상시' : (daysLeft > 0 ? `${formatDate(item.deadline)} · D-${daysLeft}` : '오늘 마감');
 
     return `
       <article class="card ${isFeatured ? 'card-featured' : ''}">
@@ -1077,6 +1091,13 @@ function renderCards() {
       </article>
     `;
   }).join('');
+}
+
+const STALE_DAYS = 60;
+function openItems(data) {
+  if (!data || !data.items) return [];
+  if (data.date && daysUntil(data.date) < -STALE_DAYS) return [];
+  return data.items.filter(it => !it.deadline || daysUntil(it.deadline) >= 0);
 }
 
 function daysUntil(dateStr) {
@@ -1111,12 +1132,7 @@ document.querySelectorAll('.category-chip').forEach(chip => {
 });
 
 // ============ 구독 ============
-function handleSubscribe(e) {
-  e.preventDefault();
-  const email = e.target.querySelector('input').value;
-  showToast(`${email} 구독 신청이 접수되었습니다 🌲`);
-  e.target.reset();
-}
+// 이메일 구독은 실제 발송 체계가 생길 때까지 받지 않습니다(카카오톡 채널로 안내).
 
 function showToast(msg) {
   const toast = document.getElementById('toast');
@@ -1128,7 +1144,9 @@ function showToast(msg) {
 // ============ 초기화 ============
 (async () => {
   currentData = await loadData();
-  if (currentData.summary) {
+  showIssueInfo(currentData);
+  const openCount = openItems(currentData).length;
+  if (currentData.summary && openCount > 0) {
     document.getElementById('heroSummary').textContent = currentData.summary;
   }
   renderCards();
