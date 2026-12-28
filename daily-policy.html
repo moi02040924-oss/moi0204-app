@@ -320,6 +320,9 @@ body {
   border-color: var(--forest-500);
 }
 
+.card-ended { opacity: 0.62; }
+.card-ended:hover { opacity: 0.85; }
+.ended-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: #6b6b6b; color: #fff; }
 .card-featured {
   grid-column: 1 / -1;
   background: linear-gradient(135deg, var(--forest-900) 0%, var(--forest-800) 100%);
@@ -770,6 +773,7 @@ footer {
     <nav class="nav">
       <a href="/">홈</a>
       <a href="/daily-policy.html" class="active">오늘의 정책</a>
+      <a href="/cardnews.html">카드뉴스</a>
       <a href="/diagnosis.html">생애설계</a>
       <a href="/resource_center.html">자료실</a>
       <a href="/ittemband.html">잡크래프팅</a>
@@ -778,7 +782,7 @@ footer {
 </header>
 
 <div class="date-strip" id="dateStrip">
-  <span>정리한 날 <span id="todayDate">-</span></span>
+  <span>최근 업데이트 <span id="todayDate">-</span></span>
 </div>
 
 <section class="hero">
@@ -789,7 +793,7 @@ footer {
   </h1>
   <p class="hero-summary" id="heroSummary">
     전국·서울·경기·인천 14개 공식 사이트에 올라온 소상공인 지원사업을 커리어셀파가 직접 읽고 골라 정리합니다.
-    신청 기간이 끝난 소식은 보이지 않게 했어요.
+    새 소식이 맨 앞에 오고, 지난 소식도 마감 표시와 함께 남겨 둬요.
   </p>
   <div class="hero-meta">
     <div class="hero-meta-item"><span class="hero-meta-dot"></span><span id="itemCount">5건 선별</span></div>
@@ -865,8 +869,7 @@ footer {
       첫 상담은 무료예요.
     </p>
     <div class="subscribe-form">
-      <a class="subscribe-btn" href="https://pf.kakao.com/_EJNlX" target="_blank" rel="noopener">카카오톡 채널로 묻기</a>
-      <a class="subscribe-btn subscribe-btn-line" href="tel:031-8043-8783">031-8043-8783 전화하기</a>
+      <a class="subscribe-btn" href="https://pf.kakao.com/_EJNlX/chat" target="_blank" rel="noopener">카카오톡 채널로 묻기</a>
     </div>
     <p class="subscribe-note"><a href="privacy.html" style="color:inherit">개인정보 처리방침</a> · info@careerforest.co.kr</p>
   </div>
@@ -894,7 +897,7 @@ footer {
     <div class="footer-col">
       <h4>커뮤니티</h4>
       <a href="https://blog.naver.com/moi0204" target="_blank">네이버 블로그</a>
-      <a href="https://pf.kakao.com/_EJNlX" target="_blank">카카오톡 채널</a>
+      <a href="https://pf.kakao.com/_EJNlX/chat" target="_blank">카카오톡 채널</a>
       <a href="mailto:info@careerforest.co.kr">info@careerforest.co.kr</a>
     </div>
   </div>
@@ -918,91 +921,15 @@ function formatKoreanDate(date) {
 }
 
 const today = new Date();
-// 날짜와 호수는 오늘 날짜가 아니라 데이터를 정리한 날을 보여 줍니다.
+// 날짜는 오늘이 아니라 가장 최근에 소식을 정리한 날을 보여 줍니다.
 function showIssueInfo(data) {
-  if (data && data.date) document.getElementById('todayDate').textContent = formatKoreanDate(new Date(data.date + 'T00:00:00'));
+  const latest = listItems(data).map(it => it.addedOn).filter(Boolean)[0] || (data && data.date);
+  if (latest) document.getElementById('todayDate').textContent = formatKoreanDate(new Date(latest + 'T00:00:00'));
 }
 
-// ============ Fallback 샘플 데이터 (지역 다양화) ============
-const SAMPLE_DATA = {
-  date: '2026-04-21', // 예시 자료를 정리한 날(오래된 자료라 화면에는 숨겨짐)
-  summary: "오늘은 전국 단위 경영안정바우처와 함께 서울 업종닥터, 경기 연대상권, 인천 밸류업 특별보증 등 지역 맞춤 소식이 있습니다.",
-  items: [
-    {
-      title: "소상공인 경영안정 바우처 25만원 지원",
-      category: "경영",
-      categoryLabel: "경영안정",
-      region: "전국",
-      agency: "소상공인시장진흥공단",
-      target: "연 매출 2억 미만 소상공인",
-      support: "공과금·4대보험료·연료비 등 사용 가능한 25만원 포인트. 2026년 전통시장 화재공제료 신규 추가.",
-      deadline: "2026-12-18",
-      link: "https://www.sbiz.or.kr",
-      tip: "본인 명의 카드에 포인트로 지급됩니다. 12월 18일까지이지만 예산 소진 시 조기 마감되니 서두르세요.",
-      featured: true
-    },
-    {
-      title: "서울 업종닥터 1:1 컨설팅",
-      category: "교육",
-      categoryLabel: "교육·컨설팅",
-      region: "서울",
-      agency: "서울신용보증재단",
-      target: "서울 소재 소상공인",
-      support: "업종별 전문가 1:1 맞춤 컨설팅 (무료)",
-      deadline: "2026-05-15",
-      link: "https://www.seoulshinbo.co.kr",
-      tip: "업종닥터는 외식·소매·서비스업 모두 가능해요. 경영 고민이 막연할 때 첫 단추로 딱이에요."
-    },
-    {
-      title: "2026 경기도 연대상권 육성지원",
-      category: "디지털",
-      categoryLabel: "디지털·스마트",
-      region: "경기",
-      agency: "경기도시장상권진흥원",
-      target: "경기도 상권조직·상인회",
-      support: "상권 활성화 공동사업비 최대 1억원 지원",
-      deadline: "2026-05-30",
-      link: "https://www.ggbaro.kr",
-      tip: "개별 소상공인은 상권 단위로 신청. 가게 혼자가 아니라 골목 전체가 받는 지원이에요."
-    },
-    {
-      title: "인천 밸류업 특별보증",
-      category: "자금",
-      categoryLabel: "정책자금",
-      region: "인천",
-      agency: "인천신용보증재단",
-      target: "인천 소재 성장성 있는 소상공인",
-      support: "기업당 최대 5천만원 특별보증 + 금리 우대",
-      deadline: "2026-06-30",
-      link: "https://www.icsinbo.or.kr",
-      tip: "매출 성장률이 있는 곳이 유리해요. 최근 2년 매출 자료 미리 준비하시면 절차 단축됩니다."
-    },
-    {
-      title: "새출발기금 채무조정 확대",
-      category: "재기채무",
-      categoryLabel: "채무조정",
-      region: "전국",
-      agency: "한국자산관리공사·캠코",
-      target: "90일 이상 연체 또는 연체 위험 소상공인",
-      support: "원금 감면 + 상환기간 연장 + 금리 부담 완화",
-      deadline: "2026-12-31",
-      link: "https://www.newstartfund.or.kr",
-      tip: "피싱 주의! 공식 사이트는 반드시 newstartfund.or.kr 또는 새출발기금.kr 입니다."
-    },
-    {
-      title: "희망리턴패키지 특화취업지원",
-      category: "재기",
-      categoryLabel: "재기지원",
-      region: "전국",
-      agency: "소상공인시장진흥공단",
-      target: "폐업(예정) 소상공인",
-      support: "취업성공 시 최대 3회 분할 지급 지원금",
-      deadline: "2026-11-30",
-      link: "https://www.sbiz.or.kr",
-      tip: "10시간 기본교육 수료 필수. 60일 연속 고용 유지 시 2차 수당 지급 기억하세요."
-    }
-  ]
-};
+// ============ 자료를 못 읽을 때 ============
+// 자료 파일을 못 읽을 때는 빈 목록을 보여 줍니다(예전 예시 자료는 확인되지 않은 내용이라 쓰지 않음).
+const SAMPLE_DATA = { date: null, items: [] };
 
 // ============ 데이터 로드 ============
 async function loadData() {
@@ -1024,8 +951,8 @@ let activeCategory = 'all';
 // ============ 카드 렌더링 ============
 function renderCards() {
   const grid = document.getElementById('policiesGrid');
-  // 신청 기간이 지난 공고, 정리한 지 60일이 넘은 자료는 보여 주지 않습니다.
-  let filtered = openItems(currentData);
+  // 모든 소식을 최근에 정리한 것부터 보여 줍니다. 신청 기간이 지난 것은 '신청 마감'으로 표시합니다.
+  let filtered = listItems(currentData);
 
   if (activeRegion !== 'all') {
     filtered = filtered.filter(it => it.region === activeRegion);
@@ -1035,7 +962,7 @@ function renderCards() {
   }
 
   if (filtered.length === 0) {
-    const anyOpen = openItems(currentData).length > 0;
+    const anyOpen = listItems(currentData).length > 0;
     grid.innerHTML = anyOpen ? `
       <div class="empty-state" style="grid-column: 1 / -1;">
         <h3>선택하신 조건에 맞는 정책이 없어요</h3>
@@ -1043,28 +970,30 @@ function renderCards() {
       </div>
     ` : `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>지금 신청할 수 있는 소식을 새로 정리하고 있어요</h3>
-        <p>새해 지원사업 공고가 나오면 이곳에 다시 정리해 둘게요. 급한 내용은 <a href="https://pf.kakao.com/_EJNlX" target="_blank" rel="noopener">카카오톡 채널</a>로 물어보세요.</p>
+        <h3>새 소식을 정리하고 있어요</h3>
+        <p>새해 지원사업 공고가 나오면 이곳에 다시 정리해 둘게요. 급한 내용은 <a href="https://pf.kakao.com/_EJNlX/chat" target="_blank" rel="noopener">카카오톡 채널</a>로 물어보세요.</p>
       </div>
     `;
-    document.getElementById('itemCount').textContent = '0건 선별';
+    document.getElementById('itemCount').textContent = '소식 0건';
     return;
   }
 
-  document.getElementById('itemCount').textContent = `${filtered.length}건 선별`;
+  document.getElementById('itemCount').textContent = `소식 ${filtered.length}건`;
 
   grid.innerHTML = filtered.map((item, idx) => {
-    const isFeatured = item.featured && activeRegion === 'all' && activeCategory === 'all';
     const daysLeft = daysUntil(item.deadline);
-    const urgentClass = daysLeft <= 14 ? 'urgent' : '';
-    const deadlineText = !item.deadline ? (item.deadlineLabel || '상시') : (daysLeft > 0 ? `${formatDate(item.deadline)} · D-${daysLeft}` : '오늘 마감');
+    const ended = !!item.deadline && daysLeft < 0;
+    const isFeatured = item.featured && !ended && activeRegion === 'all' && activeCategory === 'all';
+    const urgentClass = (!ended && daysLeft <= 14) ? 'urgent' : '';
+    const deadlineText = !item.deadline ? (item.deadlineLabel || '상시') : (ended ? `${formatDate(item.deadline)} 마감됨` : (daysLeft > 0 ? `${formatDate(item.deadline)} · D-${daysLeft}` : '오늘 마감'));
 
     return `
-      <article class="card ${isFeatured ? 'card-featured' : ''}">
+      <article class="card ${isFeatured ? 'card-featured' : ''} ${ended ? 'card-ended' : ''}">
         <div class="card-number">${String(idx + 1).padStart(2, '0')}</div>
         <div class="card-badges">
           <span class="region-badge" data-region="${item.region}">${item.region}</span>
           <span class="card-category">${item.categoryLabel || item.category}</span>
+          ${ended ? '<span class="ended-badge">신청 마감</span>' : ''}
         </div>
         <h3 class="card-title">${item.title}</h3>
         <p class="card-summary">${item.support}</p>
@@ -1078,6 +1007,10 @@ function renderCards() {
             <span class="meta-value">${item.target}</span>
           </div>
           <div class="meta-row">
+            <span class="meta-label">정리한 날</span>
+            <span class="meta-value">${item.addedOn ? formatDate(item.addedOn) : '-'}</span>
+          </div>
+          <div class="meta-row">
             <span class="meta-label">마감</span>
             <span class="meta-value ${urgentClass}">${deadlineText}</span>
           </div>
@@ -1089,15 +1022,19 @@ function renderCards() {
   }).join('');
 }
 
-const STALE_DAYS = 60;
-function openItems(data) {
+// 소식은 지우거나 숨기지 않고 쌓아 둡니다. 정리한 날(addedOn)이 최근인 것이 맨 앞에 옵니다.
+function listItems(data) {
   if (!data || !data.items) return [];
-  if (data.date && daysUntil(data.date) < -STALE_DAYS) return [];
-  return data.items.filter(it => !it.deadline || daysUntil(it.deadline) >= 0);
+  const fallback = data.date || '';
+  return data.items
+    .map((it, i) => ({ it, i, d: it.addedOn || fallback }))
+    .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : a.i - b.i))
+    .map(x => x.it);
 }
 
 function daysUntil(dateStr) {
-  const target = new Date(dateStr);
+  // 'YYYY-MM-DD'를 그 나라 시간 자정으로 읽어야 마감일 당일이 '오늘 마감'으로 나옵니다.
+  const target = new Date(String(dateStr).length === 10 ? dateStr + 'T00:00:00' : dateStr);
   const now = new Date();
   now.setHours(0,0,0,0);
   return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
@@ -1141,7 +1078,7 @@ function showToast(msg) {
 (async () => {
   currentData = await loadData();
   showIssueInfo(currentData);
-  const openCount = openItems(currentData).length;
+  const openCount = listItems(currentData).length;
   if (currentData.summary && openCount > 0) {
     document.getElementById('heroSummary').textContent = currentData.summary;
   }

@@ -208,6 +208,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <a href="#services">서비스</a>
         <a href="diagnosis-hub.html">무료 진단</a>
         <a href="daily-policy.html">오늘의 정책</a>
+        <a href="cardnews.html">카드뉴스</a>
         <a href="#expert">전문가</a>
         <a href="#cta" class="nav-cta">무료 상담</a>
       </div>
@@ -344,97 +345,74 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
   <div class="container">
     <p class="section-label fade-up">진단 도구</p>
     <h2 class="section-title fade-up">나를 알아가는<br/>커리어포레스트 진단 도구</h2>
-    <p class="section-sub fade-up">검증된 도구로 나의 현재를 진단하고 더 나은 미래를 설계하세요. 모두 무료로 제공됩니다.</p>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;" id="tools-grid">
-
-      <!-- 1. 생애설계 진단 (완성) -->
-      <div class="fade-up" style="background:linear-gradient(135deg,var(--forest),var(--forest-light));border-radius:20px;padding:28px;color:white;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;"
-        onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(45,90,61,.3)'"
-        onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.1;">🧭</div>
-        <div style="display:inline-block;background:var(--gold);color:white;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;">✅ 사용 가능</div>
-        <div style="font-size:36px;margin-bottom:12px;">🧭</div>
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;">기대수명 &amp; 삶의 나침반</h3>
-        <p style="font-size:13px;opacity:.85;line-height:1.7;margin-bottom:18px;">24개 요인 기반 기대수명 계산 + 생애 6대 영역 진단. PDF 보고서 제공.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
-          <span style="background:rgba(255,255,255,.2);font-size:11px;padding:3px 10px;border-radius:20px;">10~15분</span>
-          <span style="background:rgba(255,255,255,.2);font-size:11px;padding:3px 10px;border-radius:20px;">무료</span>
-          <span style="background:rgba(255,255,255,.2);font-size:11px;padding:3px 10px;border-radius:20px;">PDF 저장</span>
+    <p class="section-sub fade-up">나를 스스로 점검해 보는 진단 도구예요. 모두 무료이고, 응답은 내 기기 안에서만 계산해요.</p>
+    <style>
+      .tool-list{display:flex;flex-direction:column;gap:14px;margin-top:40px;}
+      .tool-row{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid #e8e2d6;border-radius:18px;padding:18px 22px;text-decoration:none;color:var(--charcoal);transition:transform .2s,box-shadow .2s;}
+      .tool-row:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(45,90,61,.14);}
+      .tool-icon{flex:0 0 72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;}
+      .tool-body{flex:1;min-width:0;}
+      .tool-title{font-size:17px;font-weight:900;margin:0 0 4px;color:var(--charcoal);}
+      .tool-desc{font-size:13.5px;color:#666;line-height:1.65;margin:0 0 8px;}
+      .tool-tags{display:flex;gap:6px;flex-wrap:wrap;}
+      .tool-tag{background:var(--cream);color:var(--forest);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;}
+      .tool-btn{flex:0 0 auto;background:var(--forest);color:#fff;padding:10px 20px;border-radius:50px;font-size:14px;font-weight:700;white-space:nowrap;}
+      .tool-more{display:block;text-align:center;margin-top:18px;color:var(--forest);font-weight:700;font-size:14px;text-decoration:none;}
+      @media(max-width:640px){
+        .tool-row{flex-wrap:wrap;gap:14px;padding:16px;}
+        .tool-icon{flex-basis:56px;height:56px;font-size:28px;}
+        .tool-body{flex:1 1 calc(100% - 80px);}
+        .tool-btn{flex:1 1 100%;text-align:center;}
+      }
+    </style>
+    <div class="tool-list" id="tools-grid">
+      <a class="tool-row fade-up" href="diagnosis.html">
+        <div class="tool-icon" style="background:linear-gradient(135deg,var(--forest),var(--forest-light));">🧭</div>
+        <div class="tool-body">
+          <h3 class="tool-title">기대수명 &amp; 삶의 나침반</h3>
+          <p class="tool-desc">24개 요인으로 기대수명을 계산하고, 생애 6대 영역을 진단해요. PDF 보고서를 받을 수 있어요.</p>
+          <div class="tool-tags"><span class="tool-tag">10~15분</span><span class="tool-tag">무료</span><span class="tool-tag">PDF 저장</span></div>
         </div>
-        <a href="diagnosis-hub.html" style="display:inline-flex;align-items:center;gap:6px;background:white;color:var(--forest);padding:10px 20px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;">진단 시작 →</a>
-      </div>
-
-      <!-- 2. AI 역량 진단 (준비중) -->
-      <div class="fade-up" style="background:var(--light-gray);border-radius:20px;padding:28px;cursor:not-allowed;transition:all .2s;position:relative;overflow:hidden;border:2px dashed #ddd;" style="transition-delay:.1s">
-        <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.06;">🤖</div>
-        <div style="display:inline-block;background:#ddd;color:#888;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;">🔜 준비중</div>
-        <div style="font-size:36px;margin-bottom:12px;">🤖</div>
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;color:var(--charcoal);">AI 활용 역량 진단</h3>
-        <p style="font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:18px;">나의 AI 활용 수준은? 단계별 맞춤 교육 커리큘럼을 추천해 드립니다.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
-          <span style="background:#eee;color:#aaa;font-size:11px;padding:3px 10px;border-radius:20px;">10분</span>
-          <span style="background:#eee;color:#aaa;font-size:11px;padding:3px 10px;border-radius:20px;">무료</span>
+        <span class="tool-btn">진단 시작 →</span>
+      </a>
+      <a class="tool-row fade-up" href="ai-competency-diagnosis.html">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#2A7A6B,#3d9a88);">🤖</div>
+        <div class="tool-body">
+          <h3 class="tool-title">AI 활용 역량 진단</h3>
+          <p class="tool-desc">20문항으로 AI 인식·활용·이해·윤리 4개 영역을 점검하고, 수준에 맞는 AI 교육 과정을 추천해 드려요.</p>
+          <div class="tool-tags"><span class="tool-tag">약 10분</span><span class="tool-tag">무료</span><span class="tool-tag">20문항</span></div>
         </div>
-        <div style="display:inline-flex;align-items:center;gap:6px;background:#ddd;color:#aaa;padding:10px 20px;border-radius:50px;font-size:14px;font-weight:700;">곧 오픈 예정</div>
-      </div>
-
-      <!-- 3. 소상공인 재기 진단 (사용가능) -->
-      <div class="fade-up" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);border-radius:20px;padding:28px;color:white;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;transition-delay:.2s;"
-        onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(29,78,216,.3)'"
-        onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.1;">🏪</div>
-        <div style="display:inline-block;background:var(--gold);color:white;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;">✅ 사용 가능</div>
-        <div style="font-size:36px;margin-bottom:12px;">🏪</div>
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;color:white;">폐업 자산 유동화 가이드</h3>
-        <p style="font-size:13px;opacity:.9;line-height:1.7;margin-bottom:18px;color:white;">수도권 14개 권역 회수율 비교 + 품목별 최적 매각 채널 안내. 폐업(예정) 소상공인 필독.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">5분</span>
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">무료</span>
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">수도권</span>
+        <span class="tool-btn">진단 시작 →</span>
+      </a>
+      <a class="tool-row fade-up" href="career-strength-diagnosis.html">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1e4d9b,#3b82f6);">💼</div>
+        <div class="tool-body">
+          <h3 class="tool-title">커리어 강점 진단</h3>
+          <p class="tool-desc">잘하고 즐기는 강점 활동 카드를 고르면 9가지 핵심역량 프로필과 어울리는 직무 예시를 보여 드려요.</p>
+          <div class="tool-tags"><span class="tool-tag">약 10분</span><span class="tool-tag">무료</span><span class="tool-tag">카드 51장</span></div>
         </div>
-        <a href="reboot2026_자산유동화_v3.html" style="display:inline-flex;align-items:center;gap:6px;background:white;color:#1d4ed8;padding:10px 20px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;">📦 가이드 보기 →</a>
-      </div>
-
-      <!-- 4. 커리어 강점 진단 (준비중) -->
-      <div class="fade-up" style="background:var(--light-gray);border-radius:20px;padding:28px;cursor:not-allowed;transition:all .2s;position:relative;overflow:hidden;border:2px dashed #ddd;">
-        <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.06;">💼</div>
-        <div style="display:inline-block;background:#ddd;color:#888;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;">🔜 준비중</div>
-        <div style="font-size:36px;margin-bottom:12px;">💼</div>
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;color:var(--charcoal);">커리어 강점 진단</h3>
-        <p style="font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:18px;">나만의 강점과 적합 직무를 발견하고 재취업·이직 전략을 수립합니다.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
-          <span style="background:#eee;color:#aaa;font-size:11px;padding:3px 10px;border-radius:20px;">12분</span>
-          <span style="background:#eee;color:#aaa;font-size:11px;padding:3px 10px;border-radius:20px;">무료</span>
+        <span class="tool-btn">진단 시작 →</span>
+      </a>
+      <a class="tool-row fade-up" href="retirement-planner.html">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#4A3620,#C9962A);">💰</div>
+        <div class="tool-body">
+          <h3 class="tool-title">생애자산 플래너</h3>
+          <p class="tool-desc">자산·소득·지출·의료비·버킷리스트를 함께 넣어 은퇴 후 삶을 미리 계산해 봐요.</p>
+          <div class="tool-tags"><span class="tool-tag">15~20분</span><span class="tool-tag">무료</span><span class="tool-tag">PDF 저장</span></div>
         </div>
-        
-      </div>
-
-      <!-- 5. 재정 건강도 진단 (사용가능) -->
-      <div class="fade-up" style="background:linear-gradient(135deg,#4A3620,#C9962A);border-radius:20px;padding:28px;color:white;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;transition-delay:.1s;"
-        onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 48px rgba(201,150,42,.3)'"
-        onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.1;">💰</div>
-        <div style="display:inline-block;background:var(--forest);color:white;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;">✅ 사용 가능</div>
-        <div style="font-size:36px;margin-bottom:12px;">💰</div>
-        <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;color:white;">생애자산 플래너</h3>
-        <p style="font-size:13px;opacity:.9;line-height:1.7;margin-bottom:18px;color:white;">자산·소득·지출·의료비·버킷리스트까지 통합 시뮬레이션. 은퇴 후 삶을 미리 설계해 보세요.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">15~20분</span>
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">무료</span>
-          <span style="background:rgba(255,255,255,.2);color:white;font-size:11px;padding:3px 10px;border-radius:20px;">PDF 저장</span>
+        <span class="tool-btn">플래너 시작 →</span>
+      </a>
+      <a class="tool-row fade-up" href="reboot2026_자산유동화_v3.html">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c2d12,#c2410c);">🏪</div>
+        <div class="tool-body">
+          <h3 class="tool-title">폐업 자산 유동화 가이드</h3>
+          <p class="tool-desc">수도권 14개 권역 회수율을 비교하고, 품목별로 알맞은 매각 채널을 안내해요. 폐업(예정) 소상공인용이에요.</p>
+          <div class="tool-tags"><span class="tool-tag">5분</span><span class="tool-tag">무료</span><span class="tool-tag">수도권</span></div>
         </div>
-        <a href="retirement-planner.html" style="display:inline-flex;align-items:center;gap:6px;background:white;color:#8a6820;padding:10px 20px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;">💰 플래너 시작 →</a>
-      </div>
-
-      <!-- 6. + 추가 예정 -->
-      <div class="fade-up" style="background:var(--cream);border-radius:20px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--sage);min-height:280px;" style="transition-delay:.2s">
-        <div style="font-size:36px;margin-bottom:12px;opacity:.4;">➕</div>
-        <h3 style="font-size:16px;font-weight:700;color:var(--sage);margin-bottom:8px;">더 많은 진단 도구</h3>
-        <p style="font-size:13px;color:#aaa;line-height:1.7;">새로운 진단 도구가<br/>계속 추가될 예정입니다.</p>
-        <div style="margin-top:16px;font-size:12px;color:var(--sage);">Coming Soon 🌱</div>
-      </div>
-
+        <span class="tool-btn">가이드 보기 →</span>
+      </a>
     </div>
+    <a class="tool-more" href="diagnosis-hub.html">진단 센터에서 모두 보기 →</a>
   </div>
 </section>
 
@@ -685,12 +663,11 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
       <h2>지금 바로 시작하세요.<br/><em>첫 상담은 무료</em>입니다.</h2>
       <p>AI 시대, 혼자 고민하지 마세요.<br/>소상공인 정책부터 커리어 설계까지 — 커리어포레스트가 옆에 있습니다.<br/><span style="font-size:14px;opacity:.85;">기관·기업 강의는 신청 내용을 확인한 뒤 일정과 비용을 협의합니다.</span></p>
       <div class="cta-btns">
-        <a href="https://pf.kakao.com/_EJNlX" class="btn-gold">💬 카카오톡 무료 상담</a>
+        <a href="https://pf.kakao.com/_EJNlX/chat" class="btn-gold">💬 카카오톡 무료 상담</a>
         <a href="diagnosis-hub.html" class="btn-outline" style="border-color:white;color:white;">🧭 무료 진단 먼저 해보기</a>
-        <a href="tel:031-8043-8783" class="btn-outline" style="border-color:white;color:white;">📞 전화 상담 031-8043-8783</a>
         <a href="mailto:info@careerforest.co.kr" class="btn-outline" style="border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.8);">✉️ 이메일 문의</a>
       </div>
-      <div class="cta-info">📍 경기도 오산시 원동 동부대로 &nbsp;|&nbsp; 📞 031-8043-8783 &nbsp;|&nbsp; 📧 info@careerforest.co.kr</div>
+      <div class="cta-info">📍 경기도 오산시 원동 동부대로 &nbsp;|&nbsp; 📧 info@careerforest.co.kr</div>
     </div>
   </div>
 </section>
@@ -715,8 +692,8 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
   </div>
 </footer>
 <div class="mobile-cta">
-  <a href="https://pf.kakao.com/_EJNlX" class="m-kakao">💬 카카오톡 상담</a>
-  <a href="tel:031-8043-8783" class="m-tel">📞 전화 상담</a>
+  <a href="https://pf.kakao.com/_EJNlX/chat" class="m-kakao">💬 카카오톡 상담</a>
+  <a href="diagnosis-hub.html" class="m-tel">🧭 무료 진단</a>
 </div>
 <script>
 const observer = new IntersectionObserver((entries) => {

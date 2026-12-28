@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카드뉴스 | 커리어포레스트</title>
+<meta name="description" content="AI·고용·평생교육 소식을 카드 몇 장으로 정리해 쌓아 두는 커리어포레스트 카드뉴스 코너예요. 최신 카드가 맨 앞에 와요."/>
+<meta property="og:title" content="카드뉴스 | 커리어포레스트"/>
+<meta property="og:description" content="AI·고용·평생교육 소식을 카드 몇 장으로 정리해 쌓아 두는 카드뉴스 코너예요."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="커리어포레스트"/>
+<meta property="og:url" content="https://www.careerforest.co.kr/cardnews.html"/>
+<meta property="og:image" content="https://www.careerforest.co.kr/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://www.careerforest.co.kr/cardnews.html"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1B3A2D;--forest-mid:#2d5a3d;--gold:#C9A84C;--cream:#F7F3EC;--ink:#1a1a1a;--muted:#6b7c6e;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--ink);}
+.top{background:#fff;border-bottom:1px solid #e5e1d6}
+.top-in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top a{color:var(--forest);text-decoration:none;font-weight:700}
+.brand{font-size:17px;font-weight:900}
+.top-links{display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
+.hero{max-width:1100px;margin:0 auto;padding:40px 20px 16px}
+.kicker{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.04em}
+h1{font-size:32px;font-weight:900;color:var(--forest);margin:6px 0 10px}
+.hero p{color:#555;line-height:1.7;font-size:15px}
+.chips{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #d6d0c2;background:#fff;border-radius:20px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.sets{max-width:1100px;margin:0 auto;padding:12px 20px 0;display:flex;flex-direction:column;gap:22px}
+.set{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 20px rgba(27,58,45,.08)}
+.set-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.badge{background:var(--forest);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px}
+.date{color:var(--muted);font-size:13px}
+.set h2{font-size:20px;font-weight:900;margin:4px 0 6px}
+.set .sum{color:#555;font-size:14.5px;line-height:1.7;margin-bottom:12px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip button{flex:0 0 auto;width:220px;border:0;padding:0;background:none;cursor:zoom-in;scroll-snap-align:start;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.src{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.src a{color:var(--forest-mid)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.cta{max-width:1100px;margin:28px auto 0;padding:0 20px}
+.cta-box{background:var(--forest);color:#fff;border-radius:18px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-box h3{font-size:19px;font-weight:900;margin-bottom:4px}
+.cta-box p{opacity:.85;font-size:14px;line-height:1.6}
+.cta-box a{background:#FEE500;color:#191919;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:50px;white-space:nowrap}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:10px}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:26px;width:48px;height:48px;border-radius:24px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+.lb .cnt{position:absolute;bottom:18px;color:#fff;font-size:14px}
+@media(max-width:600px){h1{font-size:26px}.strip button{width:68vw}.set{padding:16px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a class="brand" href="index.html">🌲 커리어포레스트</a>
+  <div class="top-links"><a href="daily-policy.html">오늘의 정책</a><a href="diagnosis-hub.html">무료 진단</a></div>
+</div></div>
+
+<section class="hero">
+  <div class="kicker">CARD NEWS</div>
+  <h1>카드뉴스</h1>
+  <p>AI·고용·평생교육 소식을 카드 몇 장으로 정리해 쌓아 둬요. 최근에 올린 카드가 맨 앞에 오고, 카드를 누르면 크게 볼 수 있어요.</p>
+</section>
+<div class="chips" id="chips"></div>
+<main class="sets" id="sets"><div class="empty">카드를 불러오는 중이에요.</div></main>
+
+<section class="cta"><div class="cta-box">
+  <div><h3>내 상황에는 어떤 의미일까요?</h3><p>카드 속 제도나 변화가 나에게 맞는지 궁금하면 카카오톡으로 물어보세요. 첫 상담은 무료예요.</p></div>
+  <a href="https://pf.kakao.com/_EJNlX/chat" target="_blank" rel="noopener">💬 카카오톡 무료 상담</a>
+</div></section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="카드 크게 보기">
+  <button class="x" aria-label="닫기">×</button><button class="p" aria-label="이전 카드">‹</button>
+  <img id="lbimg" alt=""><button class="n" aria-label="다음 카드">›</button><div class="cnt" id="lbcnt"></div>
+</div>
+
+<footer style="background:#2C2C2C;color:rgba(255,255,255,.75);padding:28px 20px;margin-top:40px;font-size:12px;line-height:1.9;text-align:center;">
+  <div>카드의 수치와 날짜는 아래 출처에서 다시 확인해 정리했어요. 자세한 조건은 각 기관의 공식 안내를 확인해 주세요.</div>
+  <div>커리어포레스트 · 대표 임금희(커리어셀파) · 사업자등록번호 868-07-02820 · info@careerforest.co.kr · <a href="privacy.html" style="color:#E8C97A;">개인정보 처리방침</a></div>
+</footer>
+
+<script>
+let SETS=[], field='전체', cur=null, idx=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(d){const [y,m,dd]=d.split('-');return `${y}년 ${+m}월 ${+dd}일`;}
+function render(){
+  const list=SETS.filter(s=>field==='전체'||s.field===field);
+  const box=document.getElementById('sets');
+  if(!list.length){box.innerHTML='<div class="empty">아직 올린 카드가 없어요.</div>';return;}
+  box.innerHTML=list.map((s,si)=>`<article class="set">
+    <div class="set-head"><span class="badge">${esc(s.field)}</span><span class="date">${fmt(s.date)}</span></div>
+    <h2>${esc(s.title)}</h2><p class="sum">${esc(s.summary||'')}</p>
+    <div class="strip">${s.images.map((im,ii)=>`<button data-s="${SETS.indexOf(s)}" data-i="${ii}" aria-label="${esc(im.alt)} 크게 보기"><img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy"></button>`).join('')}</div>
+    ${s.sources&&s.sources.length?`<div class="src">출처: ${s.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(' · ')}</div>`:''}
+  </article>`).join('');
+  box.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>open(+b.dataset.s,+b.dataset.i));
+}
+function chips(){
+  const fields=['전체',...new Set(SETS.map(s=>s.field))];
+  const c=document.getElementById('chips');
+  c.innerHTML=fields.map(f=>`<button class="chip${f===field?' on':''}">${esc(f)}</button>`).join('');
+  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{field=b.textContent;chips();render();});
+}
+function show(){const im=SETS[cur].images[idx];const el=document.getElementById('lbimg');el.src=im.src;el.alt=im.alt;document.getElementById('lbcnt').textContent=`${idx+1} / ${SETS[cur].images.length}`;}
+function open(s,i){cur=s;idx=i;show();document.getElementById('lb').classList.add('on');}
+function close(){document.getElementById('lb').classList.remove('on');}
+function step(d){const n=SETS[cur].images.length;idx=(idx+d+n)%n;show();}
+const lb=document.getElementById('lb');
+lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=()=>step(-1);lb.querySelector('.n').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+fetch('cardnews/cardnews.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  SETS=(d.sets||[]).slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);chips();render();
+}).catch(()=>{document.getElementById('sets').innerHTML='<div class="empty">카드를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>';});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "sets": [
+    {
+      "date": "2026-12-25",
+      "field": "AI 모델·정책",
+      "title": "모델은 열리고, 규칙은 만들어진다",
+      "summary": "텐센트가 이미지도 읽는 220B 오픈웨이트 모델 Hy4.1 flash를 공개했어요. 같은 주에 정부는 AI를 활용한 발명·창작의 권리 기준을 담은 제4차 국가지식재산 기본계획(2027~2031년)을 확정했어요.",
+      "images": [
+        {
+          "src": "cardnews/2026-12-25-ai/card-01.png",
+          "alt": "표지: 12월 25일 AI 모델·정책. Hy4.1 flash 220B 오픈웨이트·100만 토큰 문맥, 제4차 지식재산 계획 2027~2031"
+        },
+        {
+          "src": "cardnews/2026-12-25-ai/card-02.png",
+          "alt": "텐센트 Hy4.1 flash: 220B 파라미터·활성 12B, 이미지+텍스트 입력, 최대 100만 토큰, INT4 버전 동시 공개, OSWorld 2.1 74.9%"
+        },
+        {
+          "src": "cardnews/2026-12-25-ai/card-03.png",
+          "alt": "제4차 국가지식재산 기본계획 12월 24일 확정: 2027~2031년, AI 학습데이터 규범과 권리 귀속 기준, 특허 등록 300만호 세계 네 번째"
+        },
+        {
+          "src": "cardnews/2026-12-25-ai/card-04.png",
+          "alt": "오늘의 한 줄: 모델은 열리고, 규칙은 만들어진다"
+        }
+      ],
+      "sources": [
+        {
+          "name": "Tencent Hy4.1 flash 모델 카드 (Hugging Face)",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "name": "뉴스1, 특허 등록 300만호 (2026-12-24)",
+          "url": "https://www.news1.kr/politics/president/6398225"
+        },
+        {
+          "name": "한국사회복지저널, 제4차 국가지식재산 기본계획 확정 (2026-12-24)",
+          "url": "https://www.ksw-news.com/news/articleView.html?idxno=3080677"
+        }
+      ]
+    }
+  ]
+}
