@@ -1,6 +1,145 @@
 {
   "sets": [
     {
+      "date": "2026-12-29",
+      "field": "4대 분야 뉴스",
+      "title": "12월 29일 핵심 뉴스: AI·고용·평생교육·소상공인",
+      "summary": "AI 비서가 지킬 개인정보 기준, 청년 79만 명 이상 지원 계획, 2027년 내일배움카드 개편, 소상공인 지원 예산 8조 5,871억 원을 카드 7장에 정리했어요. 계획·시안·잠정인 내용은 카드에 따로 표시했어요. 커리어포레스트는 주관기관이 아니라 공식 발표를 알기 쉽게 정리해 안내해요.",
+      "images": [
+        {
+          "src": "cardnews/2026-12-29-4news/card-01.png",
+          "alt": "표지: 12월 29일 4대 분야 핵심 뉴스. 에이전틱 AI 안내서, 청년 79만 명 이상 지원 계획, AI 캠퍼스 2만 명, 소상공인 지원 예산 8조 5,871억 원"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-02.png",
+          "alt": "AI: 개인정보보호위원회 에이전틱 AI 개인정보 처리 안내서 발간. 꼭 필요한 권한만 쓰고 실행기록을 남기며, 되돌리기 어려운 일은 실행 전에 이용자에게 확인. 구글 딥마인드는 제미나이로 암호를 공격하는 요청을 막기 시작"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-03.png",
+          "alt": "고용: 국민 일자리 프로젝트로 2027년 청년 79만 명 이상에게 훈련·경력·일자리 기회 제공 계획. 청년일자리도약장려금 확대 추진. 청년 AI 첫 일자리 경력지원은 기업 500곳 안팎, 청년 1,000명 목표, 기업 신청 2027년 1월 6일부터 21일 18시까지"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-04.png",
+          "alt": "평생교육: 2027년 내일배움카드 AI 캠퍼스 1만 명에서 2만 명, K-디지털 크레딧 6만 6천 명에서 10만 명. 노무제공자 특화훈련 신설, 운영기관 공모는 1월 중 잠정. 국민역량계좌제는 국가교육위원회 시안"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-05.png",
+          "alt": "소상공인 지원사업: 2027년 전 부처 예산 8조 5,871억 원, 2026년보다 27.1% 증가. 청년 컨설턴트가 약 8천 곳 방문. 정책자금 상환연장을 성실 상환 중인 폐업 소상공인까지 확대하고 연장 때 붙던 가산금리 폐지"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-06.png",
+          "alt": "경제총조사 잠정 결과: 사업체 638만 개, 2024년보다 0.3% 증가로 최근 5년 중 가장 낮은 증가율. 2020년과 비교해 숙박·음식점 2만 9천 개 감소, 경기도 163만 3천 개로 12.2% 증가"
+        },
+        {
+          "src": "cardnews/2026-12-29-4news/card-07.png",
+          "alt": "챙길 날짜: 12월 30일부터 소상공인 사업별 공고, 2027년 1월 6일부터 21일 18시까지 청년 AI 첫 일자리 참여기업 신청, 1월 중 노무제공자 특화훈련 운영기관 공모(잠정). 카카오톡 채널 AI커리어숲 첫 상담 무료"
+        }
+      ],
+      "sources": [
+        {
+          "name": "개인정보보호위원회, 에이전틱 AI 개인정보 처리 안내서",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762"
+        },
+        {
+          "name": "매일일보, AI 에이전트 개인정보 기준",
+          "url": "https://www.m-i.kr/news/articleView.html?idxno=2035992"
+        },
+        {
+          "name": "구글 딥마인드, 제미나이 암호 공격 방지",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        },
+        {
+          "name": "정책브리핑, 3대 민생 프로젝트(12/22)",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978482"
+        },
+        {
+          "name": "경기신문, 당정 청년 일자리 회의",
+          "url": "https://kgnews.co.kr/news/article.html?no=925358"
+        },
+        {
+          "name": "고용노동부, 청년 AI 첫 일자리 모집공고",
+          "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201393"
+        },
+        {
+          "name": "고용노동부, 2027년 국민내일배움카드",
+          "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20479"
+        },
+        {
+          "name": "파이낸셜뉴스, 국가교육발전계획 시안",
+          "url": "https://www.fnnews.com/news/202612281342494382"
+        },
+        {
+          "name": "에듀프레스, 국민역량계좌제",
+          "url": "https://www.edupress.kr/news/articleView.html?idxno=30798"
+        },
+        {
+          "name": "중소벤처기업부, 2027년 소상공인 통합 공고",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795628"
+        },
+        {
+          "name": "국가데이터처, 2025년 기준 경제총조사(잠정)",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795575"
+        },
+        {
+          "name": "헤럴드경제, 경제총조사 지역별 결과",
+          "url": "https://biz.heraldcorp.com/article/10981527"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "field": "고용·지원사업",
+      "title": "AI 청년을 채용하면 월 최대 235만 원, 참여기업 모집",
+      "summary": "2027년 청년 AI 첫 일자리 경력지원 사업이 참여기업을 모집해요. 신청은 2027년 1월 6일(수)부터 21일(목) 18시까지, HRD4U에서 해요. 이번 공고는 기업 대상이에요. 커리어포레스트는 주관기관이 아니라 내용을 알기 쉽게 정리해 안내해요.",
+      "deadline": "2027-01-21T18:00:00+09:00",
+      "images": [
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/poster.png",
+          "poster": true,
+          "alt": "포스터: 2027년 청년 AI 첫 일자리 경력지원 사업 참여기업 모집. 청년 1인당 월 최대 235만 원, 최대 2년. 신청 2027년 1월 6일부터 21일 18시까지"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-01.png",
+          "alt": "표지: AI 청년을 채용하면 월 최대 235만 원. 신청 2027년 1월 6일(수)부터 21일(목) 18시까지"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-02.png",
+          "alt": "신청할 수 있는 기업: AI 솔루션 공급기업 5인 이상, AX 수요기업 10인 이상 1,000인 미만. 신입 초봉 이상이면서 월 225만 원 이상 임금 지급. 신청 인원은 고용보험 가입 직원 수의 10% 이내, 1~10명"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-03.png",
+          "alt": "지원금: 월 최대 225만 원과 멘토수당 10만 원, 합계 청년 1인당 월 최대 235만 원. 임금 차액과 4대 보험 사업주 부담분은 회사 부담. 2028년부터는 그해 예산에 따라 줄거나 멈출 수 있음"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-04.png",
+          "alt": "채용할 청년: 정부 AI 교육·훈련 10개 과정 중 하나를 마친 만 19~34세 미취업 청년(군 복무 기간만큼 최대 39세). 지금 공고는 기업 모집, 청년 모집은 2027년 2~3월 예정"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-05.png",
+          "alt": "6단계: 참여 신청, 2월 4일 선정 발표와 협약(통보 후 7일 안, 토요일·공휴일 제외), 채용 전형(1차 3~4월, 2차 5~6월), 근무 시작(1차 5월 1일, 2차 7월 1일), 멘토링(이 기간에 감원하면 지원 중단), 매달 지원금 신청"
+        },
+        {
+          "src": "cardnews/2026-12-29-youth-ai-job/card-06.png",
+          "alt": "신청 전 준비: HRD4U 기업회원 가입, 서류, 제외 대상 확인, AI 직무와 멘토. 신청은 hrd4u.or.kr/youthfirstjob, 문의 052-714-8291, 8292, 8263"
+        }
+      ],
+      "sources": [
+        {
+          "name": "고용노동부 공지: 참여기업 모집공고·운영지침·FAQ",
+          "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201393"
+        },
+        {
+          "name": "HRD4U 청년 AI 첫 일자리 경력지원 사업 (기업 안내)",
+          "url": "https://hrd4u.or.kr/youthfirstjob/biz/main.do"
+        },
+        {
+          "name": "HRD4U 사업 안내 (청년)",
+          "url": "https://hrd4u.or.kr/youthfirstjob/youth/main.do"
+        }
+      ],
+      "note": "한국산업인력공단 공고 제2026-238호"
+    },
+    {
       "date": "2026-12-25",
       "field": "AI 모델·정책",
       "title": "모델은 열리고, 규칙은 만들어진다",
