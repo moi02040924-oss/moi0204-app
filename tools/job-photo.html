@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>취업사진 만들기 | 커리어포레스트</title>
+<meta name="description" content="휴대폰 사진을 이력서용 크기로 자르고 밝기·대비·수평·배경을 맞춰 JPG나 PNG로 저장해요. 사진은 기기 안에서만 처리하고 서버로 보내지 않아요.">
+<style>
+:root{--forest:#2D5A3D;--forest2:#2F6B45;--gold:#C9A84C;--goldink:#7A5A12;--cream:#F5F0E8;--cream2:#EDE7DA;--line:#E2D8C3;--ink:#2C2C2C;--sub:#55554F;--white:#fff;--danger:#9E2A22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.6;font-size:17px;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:8px 16px 48px}
+h1{font-size:26px;margin:8px 0 4px;color:var(--forest)}
+.lead{margin:0 0 14px;color:var(--sub)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,textarea:focus{border-color:var(--forest2);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--forest);background:var(--forest);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.line{background:#fff;color:var(--forest)}
+.btn.warn{background:#fff;color:var(--danger);border-color:var(--danger)}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.privacy{background:#fff;border-left:5px solid var(--gold);padding:12px 14px;border-radius:0 12px 12px 0;font-size:15px;margin-top:12px}
+.err{color:var(--danger);font-weight:700;min-height:1.4em;margin:6px 0 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── 커리어포레스트 공통(고도화) ── */
+.cf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:960px;margin:0 auto;padding:10px 16px;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.cf-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#2D5A3D;font-weight:700;text-decoration:none;font-size:15px}
+.cf-top a:hover{background:#EDE7DA}
+.cf-top .cf-brand{font-weight:800;color:#2D5A3D;font-size:15px}
+.cf-help{max-width:640px;margin:20px auto 0;padding:18px;border-radius:14px;background:#F5F0E8;border:1px solid #E2D8C3;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#2C2C2C}
+.cf-help h2{font-size:18px;margin:0 0 6px;color:#2D5A3D}
+.cf-help p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.cf-help .cf-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cf-help .cf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none}
+.cf-help .cf-k{background:#2D5A3D;color:#fff}
+.cf-help .cf-t{background:#fff;color:#2D5A3D;border:2px solid #2D5A3D}
+.cf-note{font-size:13px;color:#5B5B5B;margin-top:10px;line-height:1.6}
+:focus-visible{outline:3px solid #8A6A1F;outline-offset:2px}
+@media print{.cf-top,.cf-help{display:none!important}}
+
+.st{font-size:19px;margin:0 0 8px;color:var(--forest)}
+label.btn{display:flex}
+.stage{display:flex;justify-content:center;margin:12px 0 4px;background:repeating-conic-gradient(#F1EEE7 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:12px;padding:10px}
+#pv{touch-action:none;cursor:grab;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.sl{display:flex;align-items:center;gap:10px;margin:10px 0}
+.sl label{margin:0;min-width:44px}
+.sl input[type=range]{flex:1;min-height:44px;padding:0;border:0;background:transparent;accent-color:var(--forest)}
+.sl output{min-width:44px;text-align:right;font-weight:700;color:var(--sub)}
+.nudge .btn{flex:1;min-width:70px;font-size:15px;padding:0 8px}
+fieldset.seg{border:0;padding:0;margin:8px 0 0;display:flex;gap:6px 16px;flex-wrap:wrap}
+fieldset.seg legend{font-weight:700;margin-bottom:4px}
+fieldset.seg label{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px;margin:0}
+fieldset.seg input{width:22px;height:22px;min-height:0}
+.sum{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.msg{font-weight:700;color:var(--forest);min-height:1.4em}
+</style>
+</head>
+<body>
+<nav class="cf-top" aria-label="사이트 이동"><span class="cf-brand">커리어포레스트</span><a href="index.html">← 도구 모음으로</a></nav>
+<main class="wrap">
+
+<h1>취업사진 만들기</h1>
+<p class="lead">휴대폰으로 찍은 사진을 이력서용 크기로 자르고, 밝기·대비·수평을 맞춰 JPG나 PNG로 저장해요.</p>
+<div class="privacy"><b>사진은 이 기기 안에서만 처리해요.</b> 얼굴 사진은 민감한 개인정보라서 서버로 올리지 않고 저장하지도 않아요. 다 쓴 뒤 「사진 지우기」를 누르면 화면에서도 사라져요.<br>
+이 사진은 여권·신분증·공문서 규격 사진을 대신하지 않아요. 얼굴 생김새를 바꾸거나 옷을 합성하는 기능은 넣지 않았어요.</div>
+
+<section class="card" id="s1">
+  <h2 class="st">① 사진 고르기</h2>
+  <label for="file" class="btn full" style="margin:0">사진 고르기 또는 찍기</label>
+  <input type="file" id="file" accept="image/*" class="sr">
+  <p class="note">밝은 곳에서 정면을 보고, 어깨까지 나오게 찍은 사진이 좋아요.</p>
+</section>
+
+<section class="card" id="s2" hidden>
+  <h2 class="st">② 크기와 위치 맞추기</h2>
+  <label for="size">사진 크기</label>
+  <select id="size">
+    <option value="3x4">반명함 3×4cm (이력서에 흔히 씀)</option>
+    <option value="3.5x4.5">3.5×4.5cm (이력서에 흔히 씀)</option>
+    <option value="1x1">정사각형 (온라인 지원서·프로필)</option>
+  </select>
+  <p class="note">이력서 사진 크기는 법으로 정한 기준이 없어요. 회사·기관 공고에 크기가 적혀 있으면 그 크기를 따라 주세요.</p>
+  <div class="stage"><canvas id="pv" aria-label="사진 미리보기. 끌어서 위치를 옮길 수 있어요" role="img"></canvas></div>
+  <p class="note" style="text-align:center">사진을 끌어서 위치를 옮기세요. 점선 타원 안에 얼굴, 가로선에 눈높이를 맞추면 좋아요.</p>
+  <div class="sl"><label for="zoom">확대</label><input type="range" id="zoom" min="100" max="300" value="100"></div>
+  <div class="sl"><label for="rot">수평</label><input type="range" id="rot" min="-100" max="100" value="0"><output id="rotv">0°</output></div>
+  <div class="row nudge" aria-label="위치 미세 조정"><button class="btn line" data-d="0,-4">위로</button><button class="btn line" data-d="0,4">아래로</button><button class="btn line" data-d="-4,0">왼쪽</button><button class="btn line" data-d="4,0">오른쪽</button></div>
+</section>
+
+<section class="card" id="s3" hidden>
+  <h2 class="st">③ 밝기와 배경</h2>
+  <div class="sl"><label for="br">밝기</label><input type="range" id="br" min="-40" max="40" value="0"><output id="brv">0</output></div>
+  <div class="sl"><label for="ct">대비</label><input type="range" id="ct" min="-40" max="40" value="0"><output id="ctv">0</output></div>
+  <fieldset class="seg"><legend>배경</legend>
+    <label><input type="radio" name="bg" value="orig" checked> 원래 배경</label>
+    <label><input type="radio" name="bg" value="#FFFFFF"> 흰색</label>
+    <label><input type="radio" name="bg" value="#EEF0F2"> 연회색</label>
+    <label><input type="radio" name="bg" value="#E4EEF7"> 연하늘</label>
+  </fieldset>
+  <p class="note" id="bgnote">배경을 바꾸면 사람과 배경을 나누는 공개 모델(구글 MediaPipe, Apache 2.0)을 처음 한 번 내려받아요. 사진은 내 기기 안에서만 처리돼요. 머리카락 가장자리는 깔끔하지 않을 수 있어요.</p>
+  <p class="err" id="bgerr" role="alert"></p>
+  <div class="row"><button class="btn line" id="reset">조정 처음으로</button></div>
+</section>
+
+<section class="card" id="s4" hidden>
+  <h2 class="st">④ 저장하기</h2>
+  <div class="row"><button class="btn" id="jpg">JPG 저장</button><button class="btn line" id="png">PNG 저장</button><button class="btn warn" id="wipe">사진 지우기</button></div>
+  <p class="note" id="outinfo"></p>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <div id="outbox" hidden><p class="note">내려받기가 안 되면 아래 사진을 길게 누르거나(휴대폰) 오른쪽 클릭해(PC) 저장하세요.</p><img id="outimg" alt="완성된 취업사진" style="max-width:200px;border:1px solid var(--line)"></div>
+</section>
+
+<details class="card"><summary class="sum">한글(HWP) 이력서에 넣는 방법</summary>
+<ol class="note" style="padding-left:20px;margin:8px 0 0"><li>여기서 「JPG 저장」으로 사진 파일을 받아요.</li><li>한글 이력서의 사진 칸(표 칸)에 커서를 두고 <b>입력 → 그림</b>에서 받은 사진을 골라요.</li><li>그림 넣기 창에서 <b>'셀 크기에 맞추어 삽입'</b>을 켜면 사진 칸에 꼭 맞게 들어가요.</li><li>칸 비율과 사진 비율이 다르면 사진이 늘어나 보일 수 있어요. 그럴 땐 위 ②에서 칸에 맞는 크기를 골라 다시 저장해 주세요.</li></ol></details>
+<details class="card"><summary class="sum">사진 고를 때 알아 두세요</summary>
+<ul class="note" style="padding-left:20px;margin:8px 0 0"><li>공공기관 블라인드 채용처럼 사진을 받지 않는 곳도 있어요. 공고를 먼저 확인해 주세요.</li><li>최근 6개월 안에 찍은, 지금 모습과 같은 사진을 쓰는 게 좋아요.</li><li>여권·주민등록증·운전면허증 사진은 기관이 정한 규격이 따로 있어요. 이 도구로 만든 사진은 쓰지 마세요.</li></ul></details>
+
+<aside class="cf-help" aria-label="상담 안내">
+  <h2>이력서 사진, 서류와 함께 점검받아 보세요</h2>
+  <p>첫 상담은 무료예요. 이력서·자기소개서를 함께 보며 어떤 사진이 어울리는지도 이야기 나눠요.</p>
+  <div class="cf-btns"><a class="cf-k" href="https://pf.kakao.com/_EJNlX/chat" target="_blank" rel="noopener">카카오톡으로 상담 신청</a></div>
+  <p class="cf-note">사진은 이 기기 안에서만 처리하고 서버로 보내지 않아요.</p>
+</aside>
+</main>
+<script type="module">
+
+const $=id=>document.getElementById(id);
+const SIZES={'3x4':{w:3,h:4,px:[354,472],cm:'3×4cm'},'3.5x4.5':{w:3.5,h:4.5,px:[413,531],cm:'3.5×4.5cm'},'1x1':{w:1,h:1,px:[600,600],cm:'정사각형'}};
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL='https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Square/resolve/main/selfie_segmenter.tflite';
+let src=null;      // 줄인 원본 캔버스
+let mask=null;     // 사람 영역 알파 캔버스(원본 크기)
+let comp=null;     // 배경 바꾼 원본 캔버스(캐시)
+let st={zoom:1,ox:0,oy:0,rot:0,br:0,ct:0,bg:'orig'};
+let seg=null, segLoading=null;
+const pv=$('pv'),pctx=pv.getContext('2d');
+function say(t){$('msg').textContent=t;}
+function size(){return SIZES[$('size').value];}
+function layoutPv(){const s=size();const W=Math.min(260,pv.parentElement.clientWidth-24);const H=Math.round(W*s.h/s.w);const d=window.devicePixelRatio||1;pv.style.width=W+'px';pv.style.height=H+'px';pv.width=Math.round(W*d);pv.height=Math.round(H*d);}
+// 사진 읽기
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type)){say('사진 파일을 골라 주세요.');return;}
+  try{
+    const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(f));
+    const M=1600,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+    src=document.createElement('canvas');src.width=Math.round(bmp.width*k);src.height=Math.round(bmp.height*k);
+    src.getContext('2d').drawImage(bmp,0,0,src.width,src.height); bmp.close&&bmp.close();
+    mask=null;comp=null;st={zoom:1,ox:0,oy:0,rot:0,br:0,ct:0,bg:'orig'};syncUI();
+    ['s2','s3','s4'].forEach(id=>$(id).hidden=false); layoutPv(); draw(); say('');
+    $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){say('사진을 읽지 못했어요. 다른 사진으로 해 보세요.');}
+  e.target.value='';
+});
+function syncUI(){$('zoom').value=Math.round(st.zoom*100);$('rot').value=Math.round(st.rot*10);$('rotv').textContent=st.rot.toFixed(1)+'°';$('br').value=st.br;$('brv').textContent=st.br;$('ct').value=st.ct;$('ctv').textContent=st.ct;document.querySelector('input[name=bg][value="'+st.bg+'"]').checked=true;}
+// 배경 합성본
+function source(){
+  if(st.bg==='orig'||!mask) return src;
+  if(comp&&comp._bg===st.bg) return comp;
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');
+  const p=document.createElement('canvas');p.width=src.width;p.height=src.height;const y=p.getContext('2d');
+  y.drawImage(src,0,0);y.globalCompositeOperation='destination-in';y.drawImage(mask,0,0,src.width,src.height);
+  x.fillStyle=st.bg;x.fillRect(0,0,c.width,c.height);x.drawImage(p,0,0);c._bg=st.bg;comp=c;return c;
+}
+// 그리기: W×H 캔버스에 (미리보기 기준 W0 폭으로 잡은 위치를 k배)
+function render(ctx,W,H,guides){
+  const s=source(),W0=pv.width/(window.devicePixelRatio||1),k=W/W0;
+  ctx.save();ctx.fillStyle=st.bg==='orig'?'#FFFFFF':st.bg;ctx.fillRect(0,0,W,H);
+  const base=Math.max(W/s.width,H/s.height)*st.zoom;
+  ctx.translate(W/2+st.ox*k,H/2+st.oy*k);ctx.rotate(st.rot*Math.PI/180);ctx.scale(base,base);
+  ctx.imageSmoothingQuality='high';ctx.drawImage(s,-s.width/2,-s.height/2);ctx.restore();
+  if(st.br||st.ct){const d=ctx.getImageData(0,0,W,H),a=d.data;const b=st.br*2.55,c=(100+st.ct*1.5)/100;
+    for(let i=0;i<a.length;i+=4){for(let j=0;j<3;j++){let v=(a[i+j]-128)*c+128+b;a[i+j]=v<0?0:v>255?255:v;}} ctx.putImageData(d,0,0);}
+  if(guides){ctx.save();ctx.strokeStyle='rgba(45,90,61,.9)';ctx.lineWidth=Math.max(1,W/200);ctx.setLineDash([W/40,W/60]);
+    ctx.beginPath();ctx.ellipse(W/2,H*0.43,W*0.27,H*0.27,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*0.15,H*0.4);ctx.lineTo(W*0.85,H*0.4);ctx.stroke();ctx.restore();}
+}
+let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(src)render(pctx,pv.width,pv.height,true);});}
+// 끌기
+let drag=null;
+pv.addEventListener('pointerdown',e=>{if(!src)return;pv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,st.ox,st.oy];pv.style.cursor='grabbing';});
+pv.addEventListener('pointermove',e=>{if(!drag)return;st.ox=drag[2]+(e.clientX-drag[0]);st.oy=drag[3]+(e.clientY-drag[1]);draw();});
+['pointerup','pointercancel'].forEach(t=>pv.addEventListener(t,()=>{drag=null;pv.style.cursor='grab';}));
+document.querySelectorAll('.nudge .btn').forEach(b=>b.onclick=()=>{const [dx,dy]=b.dataset.d.split(',').map(Number);st.ox+=dx;st.oy+=dy;draw();});
+$('zoom').oninput=e=>{st.zoom=e.target.value/100;draw();};
+$('rot').oninput=e=>{st.rot=e.target.value/10;$('rotv').textContent=st.rot.toFixed(1)+'°';draw();};
+$('br').oninput=e=>{st.br=+e.target.value;$('brv').textContent=st.br;draw();};
+$('ct').oninput=e=>{st.ct=+e.target.value;$('ctv').textContent=st.ct;draw();};
+$('size').onchange=()=>{layoutPv();draw();};
+$('reset').onclick=()=>{const bg=st.bg;st={zoom:1,ox:0,oy:0,rot:0,br:0,ct:0,bg};syncUI();draw();};
+addEventListener('resize',()=>{if(src){layoutPv();draw();}});
+// 배경 나누기 (브라우저 안에서만)
+async function getSeg(){
+  if(seg) return seg; if(segLoading) return segLoading;
+  segLoading=(async()=>{const v=await import(MP+'/vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(MP+'/wasm');
+    seg=await v.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true});return seg;})();
+  try{return await segLoading;}finally{segLoading=null;}
+}
+async function makeMask(){
+  const s=await getSeg();const r=s.segment(src);const ms=r.confidenceMasks||[];
+  const m=ms.length>1?ms[ms.length-1]:ms[0];if(!m)throw new Error('no mask');
+  const w=m.width,h=m.height,f=m.getAsFloat32Array().slice();r.close&&r.close();
+  // 가운데가 사람인지 확인해 뒤집힌 결과를 바로잡기
+  const at=(x,y)=>f[Math.min(h-1,Math.floor(y*h))*w+Math.min(w-1,Math.floor(x*w))];
+  const center=(at(.5,.45)+at(.5,.6)+at(.45,.5)+at(.55,.5))/4,corner=(at(.03,.03)+at(.97,.03)+at(.03,.3)+at(.97,.3))/4;
+  const inv=center<corner;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const id=x.createImageData(w,h);
+  for(let i=0;i<w*h;i++){let p=inv?1-f[i]:f[i];p=p<.25?0:p>.75?1:(p-.25)*2;p=p*p*(3-2*p);id.data[i*4+3]=Math.round(p*255);}
+  x.putImageData(id,0,0);
+  // 가장자리를 조금 부드럽게
+  const c2=document.createElement('canvas');c2.width=w;c2.height=h;const y=c2.getContext('2d');y.filter='blur(1px)';y.drawImage(c,0,0);
+  return c2;
+}
+document.querySelectorAll('input[name=bg]').forEach(r=>r.onchange=async()=>{
+  const v=document.querySelector('input[name=bg]:checked').value;$('bgerr').textContent='';
+  if(v==='orig'){st.bg='orig';draw();return;}
+  if(!mask){$('bgnote').textContent='사람과 배경을 나누는 중이에요. 처음 한 번은 몇 초 걸려요…';
+    try{mask=await makeMask();}catch(e){mask=null;$('bgerr').textContent='배경 바꾸기를 불러오지 못했어요. 인터넷 연결을 확인하거나, 원래 배경으로 저장해 주세요.';st.bg='orig';syncUI();draw();return;}
+    finally{$('bgnote').textContent='배경은 공개 모델(구글 MediaPipe, Apache 2.0)로 내 기기 안에서 나눴어요. 머리카락 가장자리는 깔끔하지 않을 수 있어요.';}}
+  comp=null;st.bg=v;draw();
+});
+// 저장
+function out(type){
+  if(!src){say('먼저 사진을 골라 주세요.');return;}
+  const s=size();const c=document.createElement('canvas');c.width=s.px[0];c.height=s.px[1];render(c.getContext('2d'),c.width,c.height,false);
+  const url=c.toDataURL(type,0.92);$('outimg').src=url;$('outbox').hidden=false;
+  $('outinfo').textContent=s.cm+' · '+s.px[0]+'×'+s.px[1]+'픽셀 (인쇄 300dpi 기준)';
+  c.toBlob(b=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='취업사진_'+$('size').value+(type==='image/png'?'.png':'.jpg');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}catch(e){}},type,0.92);
+  say('내려받기를 시작했어요. 파일이 안 보이면 아래 사진을 직접 저장하세요.');
+}
+$('jpg').onclick=()=>out('image/jpeg');$('png').onclick=()=>out('image/png');
+$('wipe').onclick=()=>{src=null;mask=null;comp=null;pctx.clearRect(0,0,pv.width,pv.height);$('outimg').removeAttribute('src');$('outbox').hidden=true;['s2','s3','s4'].forEach(id=>$(id).hidden=true);st={zoom:1,ox:0,oy:0,rot:0,br:0,ct:0,bg:'orig'};syncUI();say('');window.scrollTo({top:0});};
+
+</script>
+</body>
+</html>
