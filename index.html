@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>커리어포레스트 | 당신의 커리어, AI로 다시 설계합니다</title>
 <meta property="og:title" content="커리어포레스트"/>
-<meta property="og:description" content="소상공인 정책 컨설팅부터 AI 실무 교육, 생애설계까지 커리어포레스트가 함께합니다. 첫 상담은 무료예요."/>
+<meta property="og:description" content="소상공인 정책 컨설팅부터 AI 실무 교육, 생애설계까지 커리어포레스트가 함께합니다. 상담은 카카오톡 채널 AI커리어숲으로 편하게 문의해 주세요."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="커리어포레스트"/>
 <meta property="og:url" content="https://www.careerforest.co.kr/"/>
@@ -199,6 +199,25 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
 .fade-up{opacity:0;transform:translateY(30px);transition:all .7s ease;}
 .fade-up.visible{opacity:1;transform:translateY(0);}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"커리어포레스트 (AI 커리어숲)","url":"https://www.careerforest.co.kr/","description":"소상공인 정책 컨설팅, AI 실무 교육, 커리어·생애설계 상담","founder":{"@type":"Person","name":"임금희","alternateName":"커리어셀파"},"address":{"@type":"PostalAddress","addressRegion":"경기도","addressLocality":"오산시","streetAddress":"원동 동부대로","addressCountry":"KR"},"email":"info@careerforest.co.kr","sameAs":["https://blog.naver.com/moi0204","https://pf.kakao.com/_EJNlX"]}
+</script>
+<style>
+.worry{background:var(--white);}
+.worry-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px;}
+@media(max-width:1100px){.worry-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.worry-grid{grid-template-columns:1fr;}}
+.worry-card{display:flex;flex-direction:column;gap:8px;background:var(--cream);border-radius:16px;padding:22px 20px;text-decoration:none;color:var(--charcoal);transition:all .2s;border:1px solid transparent;}
+.worry-card:hover{border-color:var(--forest);transform:translateY(-3px);}
+.worry-card .w-ico{font-size:26px;}
+.worry-card h3{font-size:16px;font-weight:800;line-height:1.45;color:var(--forest);}
+.worry-card p{font-size:14px;line-height:1.65;color:var(--gray);flex:1;}
+.worry-card .w-go{font-size:13px;font-weight:700;color:var(--forest);}
+.cta-steps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px;padding:0;list-style:none;}
+.cta-steps li{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5;max-width:230px;text-align:left;}
+.cta-steps b{display:block;font-size:12px;opacity:.8;}
+.news-note{font-size:13px;color:var(--gray);text-align:center;margin-top:14px;}
+</style>
 </head>
 <body>
 
@@ -220,8 +239,8 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <a href="cardnews.html">카드뉴스</a>
         <a href="ai-academy.html">AI 커리어숲</a>
         <a href="tools/">도구 모음</a>
-        <a href="#expert">전문가</a>
-        <a href="#cta" class="nav-cta">무료 상담</a>
+        <a href="#records">강의·수상</a>
+        <a href="#cta" class="nav-cta">상담하기</a>
       </div>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕ 닫기':'☰ 메뉴';">☰ 메뉴</button>
     </div>
@@ -269,18 +288,34 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
   </div>
 </section>
 
+<!-- 고민별 길 찾기 (참고안) -->
+<section class="section worry" id="worry">
+  <div class="container">
+    <p class="section-label">이런 고민이 있으신가요?</p>
+    <h2 class="section-title">지금 상황에 맞는<br/>길부터 찾아 드려요</h2>
+    <p class="section-sub">어디서부터 손대야 할지 모르겠다면, 가장 가까운 고민을 골라 보세요.</p>
+    <div class="worry-grid">
+      <a class="worry-card" href="policy-consulting.html"><span class="w-ico">🏪</span><h3>가게를 정리할지 고민돼요</h3><p>폐업 순서와 점포철거비·전직장려수당 같은 지원을 함께 짚어요.</p><span class="w-go">소상공인 정책 컨설팅 →</span></a>
+      <a class="worry-card" href="career-design.html"><span class="w-ico">🔄</span><h3>다시 일하고 싶은데 어디서 시작할지 모르겠어요</h3><p>해 온 일을 이력서 말로 바꾸고, 재취업·전직 길을 함께 정해요.</p><span class="w-go">커리어·생애설계 →</span></a>
+      <a class="worry-card" href="ai-academy.html"><span class="w-ico">🤖</span><h3>AI를 배워야 할 것 같은데 막막해요</h3><p>18문항 진단으로 내 수준을 보고, 맞는 과정을 골라요.</p><span class="w-go">AI 커리어숲 →</span></a>
+      <a class="worry-card" href="ai-education.html"><span class="w-ico">🏢</span><h3>기관·회사에 AI 강의를 맡기고 싶어요</h3><p>대상과 인원, 일정을 알려 주시면 과정을 짜서 협의해요.</p><span class="w-go">AI 실무 교육 →</span></a>
+      <a class="worry-card" href="diagnosis-hub.html"><span class="w-ico">🧭</span><h3>내 강점과 준비 상태부터 알고 싶어요</h3><p>무료 진단 5가지로 먼저 스스로 점검해 보세요.</p><span class="w-go">진단 센터 →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 서비스 -->
 <section class="section services" id="services">
   <div class="container">
     <p class="section-label fade-up">서비스</p>
-    <h2 class="section-title fade-up">커리어포레스트의<br/>3가지 성장 솔루션</h2>
-    <p class="section-sub fade-up">이론이 아닌 현장에서 검증된 전문성으로, 당신의 상황에 맞는 맞춤형 솔루션을 제공합니다.</p>
+    <h2 class="section-title fade-up">커리어포레스트가<br/>돕는 세 가지 일</h2>
+    <p class="section-sub fade-up">2011년부터 상담 현장에서 해 온 일을 세 갈래로 나눴어요. 지금 상황에 맞는 쪽부터 보세요.</p>
     <div class="services-grid">
       <a href="ai-education.html" class="service-card fade-up">
         <div class="service-icon" style="background:#E8F4EF;">🤖</div>
         <div class="en">AI Education</div>
         <h3>AI 실무 교육</h3>
-        <p>AI 리터러시부터 업무자동화, 소상공인 맞춤 AI까지 — 초보자도 바로 써먹을 수 있는 실전 교육.</p>
+        <p>AI 리터러시부터 업무 자동화, 가게에서 쓰는 AI까지. 처음 배우는 분도 바로 써 볼 수 있게 가르쳐요.</p>
         <div class="service-tags">
           <span class="tag">AI 리터러시</span>
           <span class="tag">AI &amp; 커리어</span>
@@ -293,25 +328,25 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <div class="service-icon" style="background:#FEF3E8;">📋</div>
         <div class="en">Policy Lab</div>
         <h3>소상공인 정책 컨설팅</h3>
-        <p>희망리턴패키지 원스톱폐업지원 신청 안내부터 재창업 지원까지 — 복잡한 정부 정책을 쉽게 정리해 드립니다.</p>
+        <p>희망리턴패키지 원스톱폐업지원 신청부터 재창업 지원까지, 복잡한 정부 정책을 쉽게 풀어 드려요.</p>
         <div class="service-tags">
           <span class="tag" style="background:#FEF3E8;color:#C4704F;">원스톱폐업지원</span>
           <span class="tag" style="background:#FEF3E8;color:#C4704F;">희망리턴패키지</span>
           <span class="tag" style="background:#FEF3E8;color:#C4704F;">재창업지원</span>
         </div>
-        <span class="service-more">자세히 보기 · 무료 첫 상담 →</span>
+        <span class="service-more">자세히 보기 · 상담하기 →</span>
       </a>
       <a href="career-design.html" class="service-card fade-up" style="transition-delay:.2s;">
         <div class="service-icon" style="background:#F0EBF8;">🌱</div>
         <div class="en">Future Career</div>
         <h3>커리어·생애설계</h3>
-        <p>박사급 연구 기반의 미래 적응력 코칭. 재취업·이직·경력 전환을 함께 설계합니다.</p>
+        <p>생애설계 연구를 바탕으로 재취업·이직·경력 전환을 1:1로 함께 설계해요.</p>
         <div class="service-tags">
           <span class="tag" style="background:#F0EBF8;color:#5C3D8F;">생애설계</span>
           <span class="tag" style="background:#F0EBF8;color:#5C3D8F;">재취업전략</span>
           <span class="tag" style="background:#F0EBF8;color:#5C3D8F;">1:1코칭</span>
         </div>
-        <span class="service-more">자세히 보기 · 무료 첫 상담 →</span>
+        <span class="service-more">자세히 보기 · 상담하기 →</span>
       </a>
     </div>
   </div>
@@ -427,75 +462,39 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
   </div>
 </section>
 
-<!-- 정책정보 블로그 -->
+<!-- 새 소식 (참고안: 오늘의 정책·카드뉴스에서 자동으로 가져옴) -->
 <section class="section blog" id="blog">
   <div class="container">
-    <p class="section-label fade-up">정책 정보</p>
-    <h2 class="section-title fade-up">소상공인을 위한<br/>최신 정책 정보</h2>
-    <p class="section-sub fade-up">복잡한 정부 지원 정책을 쉽고 빠르게 정리해 드립니다. 놓치지 마세요!</p>
-    <div class="blog-grid">
-      <div class="blog-card fade-up" onclick="location.href='https://blog.naver.com/moi0204'" style="cursor:pointer;">
-        <div class="blog-thumb" style="background:#FEF3E8;">📋</div>
-        <div class="blog-body">
-          <div class="blog-category" style="color:var(--terra);">희망리턴패키지</div>
-          <h3>2026년 희망리턴패키지 원스톱폐업지원 총정리</h3>
-          <p>44,250건 지원 · 사업정리컨설팅부터 채무조정까지 한눈에 정리했습니다.</p>
-          <div class="blog-meta">
-            <span>📅 2026.01</span>
-            <span>·</span>
-            <span>⏱ 5분 읽기</span>
-          </div>
-        </div>
-      </div>
-      <div class="blog-card fade-up" style="transition-delay:.1s;cursor:pointer;" onclick="location.href='https://blog.naver.com/moi0204'">
-        <div class="blog-thumb" style="background:#E8F4EF;">🤖</div>
-        <div class="blog-body">
-          <div class="blog-category" style="color:var(--forest);">AI 교육</div>
-          <h3>소상공인도 쉽게 쓰는 챗GPT 실전 활용법 5가지</h3>
-          <p>메뉴 개발부터 SNS 마케팅까지, 당장 내일부터 써먹을 수 있는 AI 활용법.</p>
-          <div class="blog-meta">
-            <span>📅 2026.01</span>
-            <span>·</span>
-            <span>⏱ 7분 읽기</span>
-          </div>
-        </div>
-      </div>
-      <div class="blog-card fade-up" style="transition-delay:.2s;cursor:pointer;" onclick="location.href='https://blog.naver.com/moi0204'">
-        <div class="blog-thumb" style="background:#F0EBF8;">🌱</div>
-        <div class="blog-body">
-          <div class="blog-category" style="color:#5C3D8F;">생애설계</div>
-          <h3>50대 직장인이 지금 당장 해야 할 생애설계 3단계</h3>
-          <p>기대수명 84세 시대, 은퇴 후 30년을 어떻게 설계할 것인가.</p>
-          <div class="blog-meta">
-            <span>📅 2026.01</span>
-            <span>·</span>
-            <span>⏱ 6분 읽기</span>
-          </div>
-        </div>
-      </div>
+    <p class="section-label fade-up">새 소식</p>
+    <h2 class="section-title fade-up">지금 챙겨 볼<br/>정책·교육 소식</h2>
+    <p class="section-sub fade-up">공식 자료를 확인해 정리한 최근 소식이에요.</p>
+    <div class="blog-grid" id="newsGrid">
+      <a class="blog-card" href="daily-policy.html" style="text-decoration:none;"><div class="blog-thumb" style="background:#E8F4EF;">📋</div><div class="blog-body"><div class="blog-category" style="color:var(--forest);">오늘의 정책</div><h3>지원사업·교육 소식 모아 보기</h3><p>최근에 정리한 소식이 맨 앞에 와요.</p></div></a>
+      <a class="blog-card" href="cardnews.html" style="text-decoration:none;"><div class="blog-thumb" style="background:#FEF3E8;">🖼️</div><div class="blog-body"><div class="blog-category" style="color:var(--terra);">카드뉴스</div><h3>그림으로 보는 소식</h3><p>카드 몇 장으로 쉽게 정리했어요.</p></div></a>
     </div>
-
-      <div class="blog-card fade-up" style="transition-delay:.3s;cursor:pointer;" onclick="location.href='reboot2026_자산유동화_v3.html'">
-        <div class="blog-thumb" style="background:#EFF6FF;">📦</div>
-        <div class="blog-body">
-          <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <span class="blog-category" style="color:#1d4ed8;">자산유동화</span>
-            <span style="background:#f0fdf4;color:#15803d;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;">NEW</span>
-          </div>
-          <h3>폐업 자산 유동화 가이드 2026</h3>
-          <p>옥션 종료 후 최신판. 품목별 최적 매각 채널 + 수도권 14개 권역(서울·경기남부·인천) 회수율 비교.</p>
-          <div class="blog-meta">
-            <span>📅 2026.04</span>
-            <span>·</span>
-            <span>⏱ 5분 읽기</span>
-          </div>
-        </div>
-      </div>
-    <div class="blog-more fade-up">
-      <a href="https://blog.naver.com/moi0204" target="_blank" class="btn-outline">모든 정책정보 보기 →</a>
+    <div class="blog-more fade-up" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a href="daily-policy.html" class="btn-outline">오늘의 정책 모두 보기 →</a>
+      <a href="https://blog.naver.com/moi0204" target="_blank" class="btn-outline">블로그에서 더 보기 →</a>
     </div>
   </div>
 </section>
+<script>
+(async function(){
+  const grid=document.getElementById('newsGrid'); if(!grid) return;
+  const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const md=d=>{if(!d)return'';const p=d.split('-');return `${+p[1]}월 ${+p[2]}일`;};
+  const cards=[];
+  try{const r=await fetch('daily-policy.json?t='+Date.now());if(r.ok){const j=await r.json();
+    const td=new Date();const today=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+    (j.items||[]).filter(it=>!it.deadline||it.deadline>=today).sort((a,b)=>String(b.addedOn||'').localeCompare(String(a.addedOn||''))).slice(0,3).forEach(it=>cards.push(
+    `<a class="blog-card" href="daily-policy.html" style="text-decoration:none;"><div class="blog-thumb" style="background:#E8F4EF;">📋</div><div class="blog-body"><div class="blog-category" style="color:var(--forest);">${esc(it.categoryLabel||'오늘의 정책')}</div><h3>${esc(it.title)}</h3><div class="blog-meta"><span>📅 ${md(it.addedOn)} 정리</span></div></div></a>`));}}catch(e){}
+  try{const r=await fetch('cardnews/cardnews.json?t='+Date.now());if(r.ok){const j=await r.json();const sets=(j.sets||j||[]);const arr=Array.isArray(sets)?sets:[];
+    const s0=arr.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];
+    if(s0){const img=(s0.images&&s0.images[0]&&(s0.images[0].src||s0.images[0]))||'';
+    cards.push(`<a class="blog-card" href="cardnews.html" style="text-decoration:none;"><div class="blog-thumb" style="background:#FEF3E8;${img?`background-image:url('${esc(img)}');background-size:cover;background-position:center;`:''}">${img?'':'🖼️'}</div><div class="blog-body"><div class="blog-category" style="color:var(--terra);">카드뉴스</div><h3>${esc(s0.title)}</h3><div class="blog-meta"><span>📅 ${md(s0.date)}</span></div></div></a>`);}}}catch(e){}
+  if(cards.length) grid.innerHTML=cards.join('');
+})();
+</script>
 
 <!-- 전문가 -->
 <section class="section expert" id="expert">
@@ -519,22 +518,22 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
       </div>
       <div class="fade-up" style="transition-delay:.1s;">
         <p class="section-label">대표 소개</p>
-        <h2 class="section-title">16년차 현장 경험,<br/>AI로 새롭게 무장하다</h2>
-        <p class="section-sub" style="max-width:100%;">2011년부터 누적 1,600명 이상(자체 집계)의 직업상담으로 커리어 설계를 함께해 온 경험 — NCS 개발·개선 퍼실리테이터, HRD4U AI 직종전문가로서 연구와 현장을 잇는 실전 코칭을 제공합니다.</p>
+        <h2 class="section-title">2011년부터 상담 현장에서,<br/>이제는 AI와 함께</h2>
+        <p class="section-sub" style="max-width:100%;">2011년부터 누적 1,600명 이상(자체 집계)의 직업상담으로 커리어 설계를 함께해 왔어요. NCS 개발·개선 퍼실리테이터, HRD4U AI 직종전문가로 일하며 배운 것을 상담과 강의에 그대로 써요.</p>
         <div class="credentials">
           <div class="cred-item">
             <div class="cred-icon">🔬</div>
-            <div class="cred-title">연구 기반 전문성</div>
+            <div class="cred-title">연구·개발 참여</div>
             <div class="cred-desc">NCS 개발·개선 퍼실리테이터 인증 · 외부평가 출제위원 (한국산업인력공단)</div>
           </div>
           <div class="cred-item">
             <div class="cred-icon">🏆</div>
-            <div class="cred-title">검증된 현장 경험</div>
+            <div class="cred-title">현장 경험</div>
             <div class="cred-desc">16년차 직업상담 현장 · 직업상담 누적 1,600명 이상(자체 집계) · 소상공인 컨설팅 220명</div>
           </div>
           <div class="cred-item">
             <div class="cred-icon">🤖</div>
-            <div class="cred-title">AI 전문 교육</div>
+            <div class="cred-title">AI 교육</div>
             <div class="cred-desc">HRD4U AI 직종전문가 · ACCL 공동개발 · AI 리터러시·커리어·업무자동화 교육</div>
           </div>
           <div class="cred-item">
@@ -543,92 +542,68 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
             <div class="cred-desc">소상공인시장진흥공단 희망리턴패키지 컨설턴트 · 서울신용보증재단 업종닥터</div>
           </div>
         </div>
-        <!-- 수상 카드 (옵션 B) -->
-        <div style="margin-top:28px;background:var(--light-gray);border-radius:16px;padding:24px;">
-          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;">수상 이력</div>
-          <div style="display:flex;flex-direction:column;gap:0;">
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.07);">
-              <div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏆</div>
-              <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;color:var(--charcoal);line-height:1.4;">2026년 직업상담 AI 활용 우수사례 컨퍼런스 최우수상</div>
-                <div style="font-size:11px;color:var(--gray);margin-top:2px;">상담·보육·평생교육 ISC</div>
-              </div>
-              <div style="font-size:11px;color:var(--gold);font-weight:700;">2026</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.07);">
-              <div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🥈</div>
-              <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;color:var(--charcoal);line-height:1.4;">컨설턴트 우수사례 우수상</div>
-                <div style="font-size:11px;color:var(--gray);margin-top:2px;">소상공인시장진흥공단 이사장상</div>
-              </div>
-              <div style="font-size:11px;color:var(--gold);font-weight:700;">2025</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.07);">
-              <div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🥇</div>
-              <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;color:var(--charcoal);line-height:1.4;">컨설턴트 우수사례 최우수상</div>
-                <div style="font-size:11px;color:var(--gray);margin-top:2px;">소상공인시장진흥공단 이사장상</div>
-              </div>
-              <div style="font-size:11px;color:var(--gold);font-weight:700;">2024</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.07);">
-              <div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏛️</div>
-              <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;color:var(--charcoal);line-height:1.4;">취업 지원 우수 표창</div>
-                <div style="font-size:11px;color:var(--gray);margin-top:2px;">고용노동부 장관상</div>
-              </div>
-              <div style="font-size:11px;color:var(--gold);font-weight:700;">2022</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;">
-              <div style="width:36px;height:36px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🎓</div>
-              <div style="flex:1;">
-                <div style="font-size:13px;font-weight:700;color:var(--charcoal);line-height:1.4;">석사 우수논문상</div>
-                <div style="font-size:11px;color:var(--gray);margin-top:2px;">경기대학교 행정대학원</div>
-              </div>
-              <div style="font-size:11px;color:var(--gold);font-weight:700;">2016</div>
-            </div>
-          </div>
-        </div>
+</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 수상 배너 (옵션 C) -->
-<section style="background:var(--forest);padding:60px 0;">
+<!-- 강의·수상 기록 -->
+<style>
+.records{background:var(--forest);padding:64px 0;color:#fff}
+.records .r-head{max-width:640px;margin-bottom:28px}
+.records .r-label{font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.65);font-weight:700;margin:0 0 8px}
+.records h2{font-size:28px;font-weight:900;line-height:1.3;margin:0 0 10px;color:#fff}
+.records .r-sub{font-size:15px;line-height:1.7;color:rgba(255,255,255,.85);margin:0}
+.records .r-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.records .r-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px}
+.records .r-box h3{font-size:17px;margin:0 0 14px;color:var(--gold-light,#f3d38a)}
+.records ul{list-style:none;margin:0;padding:0}
+.records li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.5}
+.records li:last-child{border-bottom:0}
+.records li b{flex:0 0 46px;color:var(--gold-light,#f3d38a);font-size:13px}
+.records .r-big{font-size:34px;font-weight:900;color:#fff;line-height:1.1;margin:4px 0 6px}
+.records .r-note{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin:8px 0 0}
+.records .r-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.records .r-links a{display:inline-block;padding:12px 18px;border-radius:12px;background:#fff;color:var(--forest);font-weight:700;font-size:15px;text-decoration:none}
+.records .r-links a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+@media(max-width:760px){.records .r-grid{grid-template-columns:1fr}.records h2{font-size:24px}}
+</style>
+<section class="records" id="records">
   <div class="container">
-    <div class="fade-up" style="display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center;">
-      <div>
-        <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px;font-weight:700;">수상 이력</p>
-        <h2 style="font-size:26px;font-weight:900;color:white;line-height:1.3;">수상으로 증명한<br/>전문성</h2>
+    <div class="r-head fade-up">
+      <p class="r-label">강의·수상 기록</p>
+      <h2>기관과 현장에서 쌓아 온 기록이에요</h2>
+      <p class="r-sub">어떤 곳에서 어떤 강의를 했는지, 어떤 상을 받았는지 한곳에 모았어요. 강의 후기는 앞으로 블로그에 날짜별로 올릴 예정이에요.</p>
+    </div>
+    <div class="r-grid">
+      <div class="r-box fade-up">
+        <h3>수상</h3>
+        <ul>
+          <li><b>2026</b><span>직업상담 AI 활용 우수사례 컨퍼런스 최우수상 (상담·보육·평생교육 인적자원개발위원회)</span></li>
+          <li><b>2025</b><span>소상공인시장진흥공단 이사장상, 컨설턴트 우수사례 우수상</span></li>
+          <li><b>2024</b><span>소상공인시장진흥공단 이사장상, 컨설턴트 우수사례 최우수상</span></li>
+          <li><b>2022</b><span>고용노동부 장관상, 취업 지원 우수 표창</span></li>
+          <li><b>2016</b><span>경기대학교 행정대학원 석사 우수논문상</span></li>
+        </ul>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div style="flex:1;font-size:15px;color:rgba(255,255,255,.9);">상담·보육·평생교육 ISC 직업상담 AI 활용 우수사례 <strong style="color:var(--gold);">최우수상</strong></div>
-          <div style="font-size:12px;color:var(--gold);font-weight:700;">2026</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div style="flex:1;font-size:15px;color:rgba(255,255,255,.9);">소상공인시장진흥공단 이사장상 컨설턴트 우수사례 <strong style="color:var(--gold);">우수상</strong></div>
-          <div style="font-size:12px;color:var(--gold);font-weight:700;">2025</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div style="flex:1;font-size:15px;color:rgba(255,255,255,.9);">소상공인시장진흥공단 이사장상 컨설턴트 우수사례 <strong style="color:var(--gold);">최우수상</strong></div>
-          <div style="font-size:12px;color:var(--gold);font-weight:700;">2024</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div style="flex:1;font-size:15px;color:rgba(255,255,255,.9);"><strong style="color:var(--gold);">고용노동부 장관상</strong> — 취업 지원 우수 표창</div>
-          <div style="font-size:12px;color:var(--gold);font-weight:700;">2022</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;"></div>
-          <div style="flex:1;font-size:15px;color:rgba(255,255,255,.9);">경기대학교 행정대학원 석사 <strong style="color:var(--gold);">우수논문상</strong></div>
-          <div style="font-size:12px;color:var(--gold);font-weight:700;">2016</div>
-        </div>
+      <div class="r-box fade-up" style="transition-delay:.1s;">
+        <h3>강의</h3>
+        <div class="r-big">2026년 AI 강의 300회</div>
+        <p class="r-note">직업상담 누적 1,600명 이상(2011년부터, 자체 집계) · 소상공인 컨설팅 220명</p>
+        <p class="r-note" style="margin-top:14px;color:#fff;font-weight:700">최근 강의</p>
+        <ul>
+          <li><b>11/27<br>12/4</b><span>화성시민대학 하모니과정(봉담) · 제미나이와 NotebookLM, 구글 도구 활용</span></li>
+          <li><b>11/25</b><span>이음길 평택 · 재취업 심화교육 2일차</span></li>
+          <li><b>11/24</b><span>㈜미래서비스 인천 39회차 · 4일차 강의(6시간)</span></li>
+        </ul>
+        <p class="r-note">강의 문의는 카카오톡 채널 AI커리어숲으로 남겨 주세요. 대상과 인원, 일정을 확인한 뒤 협의해요.</p>
       </div>
+    </div>
+    <div class="r-links fade-up">
+      <!-- 첫 강의 기록 글이 블로그에 올라간 뒤 켜요: <a href="(강의 기록 카테고리 주소)" target="_blank" rel="noopener">블로그에서 강의 후기 보기 →</a> -->
+      <!-- 유튜브 채널을 연 뒤 주소를 넣어요: <a class="ghost" href="(유튜브 주소)" target="_blank" rel="noopener">유튜브에서 쇼츠 보기 →</a> -->
+      <a class="ghost" href="https://pf.kakao.com/_EJNlX/chat" target="_blank" rel="noopener">💬 강의 문의하기</a>
     </div>
   </div>
 </section>
@@ -637,31 +612,31 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
 <section class="section process" id="process">
   <div class="container">
     <p class="section-label fade-up">진행 방법</p>
-    <h2 class="section-title fade-up">커리어포레스트와 함께하는<br/>4단계 성장 여정</h2>
+    <h2 class="section-title fade-up">상담은<br/>이렇게 진행돼요</h2>
     <div class="process-steps">
       <div class="process-step fade-up" style="transition-delay:0s;">
         <div class="step-num">1</div>
         <div class="step-icon">🔍</div>
         <div class="step-title">현황 진단</div>
-        <div class="step-desc">무료 생애진단으로 현재 상황과 목표를 명확히 파악합니다</div>
+        <div class="step-desc">무료 진단과 첫 대화로 지금 상황과 바라는 것을 살펴봐요</div>
       </div>
       <div class="process-step fade-up" style="transition-delay:0.1s;">
         <div class="step-num">2</div>
         <div class="step-icon">🗺️</div>
-        <div class="step-title">맞춤 설계</div>
-        <div class="step-desc">AI·정책·커리어 중 가장 필요한 솔루션을 맞춤 설계합니다</div>
+        <div class="step-title">계획 세우기</div>
+        <div class="step-desc">AI·정책·커리어 중 지금 가장 필요한 것부터 계획을 세워요</div>
       </div>
       <div class="process-step fade-up" style="transition-delay:0.2s;">
         <div class="step-num">3</div>
         <div class="step-icon">🚀</div>
-        <div class="step-title">실행 &amp; 코칭</div>
-        <div class="step-desc">현장에서 바로 써먹을 수 있는 실전 교육과 1:1 코칭을 진행합니다</div>
+        <div class="step-title">함께 해 보기</div>
+        <div class="step-desc">바로 써 볼 수 있는 교육과 1:1 코칭을 해요</div>
       </div>
       <div class="process-step fade-up" style="transition-delay:0.3s;">
         <div class="step-num">4</div>
         <div class="step-icon">🌳</div>
-        <div class="step-title">성장 확인</div>
-        <div class="step-desc">변화된 역량과 실질적 성과를 함께 측정하고 다음 목표를 설정합니다</div>
+        <div class="step-title">돌아보기</div>
+        <div class="step-desc">무엇이 달라졌는지 함께 확인하고 다음 목표를 정해요</div>
       </div>
     </div>
   </div>
@@ -671,10 +646,11 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
 <section class="cta-section" id="cta">
   <div class="container">
     <div class="cta-box fade-up">
-      <h2>지금 바로 시작하세요.<br/><em>첫 상담은 무료</em>입니다.</h2>
-      <p>AI 시대, 혼자 고민하지 마세요.<br/>소상공인 정책부터 커리어 설계까지 — 커리어포레스트가 옆에 있습니다.<br/><span style="font-size:14px;opacity:.85;">기관·기업 강의는 신청 내용을 확인한 뒤 일정과 비용을 협의합니다.</span></p>
+      <h2>혼자 고민하지 마세요.<br/><em>카카오톡으로 편하게</em> 물어보세요.</h2>
+      <p>상담이 필요하시면 카카오톡 채널 AI커리어숲으로 편하게 문의해 주세요.<br/><span style="font-size:14px;opacity:.85;">기관·기업 강의는 신청 내용을 확인한 뒤 일정과 비용을 협의합니다.</span></p>
+      <ol class="cta-steps"><li><b>1</b>카카오톡에 지금 상황을 짧게 남겨요</li><li><b>2</b>셀파가 읽고 필요한 것을 여쭤봐요</li><li><b>3</b>정책·재취업·AI 교육 중 맞는 길을 함께 정해요</li></ol>
       <div class="cta-btns">
-        <a href="https://pf.kakao.com/_EJNlX/chat" class="btn-gold">💬 카카오톡 무료 상담</a>
+        <a href="https://pf.kakao.com/_EJNlX/chat" class="btn-gold">💬 카카오톡으로 상담하기</a>
         <a href="diagnosis-hub.html" class="btn-outline" style="border-color:white;color:white;">🧭 무료 진단 먼저 해보기</a>
         <a href="mailto:info@careerforest.co.kr" class="btn-outline" style="border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.8);">✉️ 이메일 문의</a>
       </div>
@@ -699,6 +675,7 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.7);padding:40px 0;}
         <a href="diagnosis-hub.html">무료진단</a>
         <a href="ai-academy.html">AI 커리어숲</a>
         <a href="tools/">도구 모음</a>
+        <a href="https://blog.naver.com/moi0204" target="_blank" rel="noopener">블로그</a>
         <a href="privacy.html"><strong>개인정보 처리방침</strong></a>
       </div>
     </div>
